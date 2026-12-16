@@ -652,6 +652,22 @@ main[data-page="searchArea"] .filterrow .ghost{flex:0 0 150px!important}
 main[data-page="searchArea"] .filterrow .ghost:nth-child(2){flex-basis:170px!important}
 .rwchkcard label.diag{border-bottom:1px solid var(--line);padding:14px 4px;margin:0}
 .rwchkcard label.diag:last-child{border-bottom:0}
+
+/* 재대조 47차 */
+.hanjultalk .cnt{display:flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;top:-6px;right:-6px;z-index:2}
+.sidebar,.nav{scrollbar-width:auto;scrollbar-color:#c9c9c9 #f1f1f1}
+.sidebar::-webkit-scrollbar,.nav::-webkit-scrollbar{width:10px;display:block}
+.sidebar::-webkit-scrollbar-track,.nav::-webkit-scrollbar-track{background:#f1f1f1}
+.sidebar::-webkit-scrollbar-thumb,.nav::-webkit-scrollbar-thumb{background:#c9c9c9;border-radius:99px}
+main[data-page="exposure"] .repgrid{grid-template-columns:1fr;gap:0}
+main[data-page="exposure"] .repcell{display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+main[data-page="exposure"] .repcell:last-child{border-bottom:0}
+main[data-page="exposure"] .repcell b{text-align:right}
+main[data-page="blueOcean"] th,main[data-page="searchArea"] th{background:#f1f1f1}
+main[data-page="highValue"] .flatcard{background:#f8f8f8;border:1px solid var(--line);border-radius:12px;padding:14px 18px;box-shadow:none}
+.regbanner>span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis}
+.postmeta{display:flex;flex-direction:column;gap:6px;font-size:15px}
+.linkguide{background:#f8f8f8;border-radius:12px;padding:16px 18px;margin-bottom:14px;font-size:14px;line-height:1.7;color:var(--secondary)}
 </style>
 </head>
 <body>
@@ -819,7 +835,7 @@ MENU.forEach(g=>{
     const a=document.createElement('a');a.dataset.id=id;a.dataset.name=name;
     if(b==='lock'||b==='lockblue'||b==='lockmedal')a.classList.add('locked');
     if(b==='dim')a.classList.add('dimmed');
-    if(id==='openChat')a.innerHTML=menuIcon(id)+`<span class="lbl">${name}</span>`+BADGE.talk;
+    if(id==='openChat')a.innerHTML=menuIcon(id)+`<span class="lbl">${name}</span>`;
     else if(id==='guide')a.innerHTML=`<span class="lbl">${name}</span>`;
     else a.innerHTML=menuIcon(id)+`<span class="lbl">${name}</span>`+(BADGE[b]||'');
     a.onclick=()=>go(id);
@@ -909,8 +925,9 @@ const STUB_SCREENS={
    <div class="row" style="margin-top:10px"><button class="btn">일괄 조회</button></div>
    <table style="margin-top:16px"><tr><th>블로그 ID</th><th>지수 등급</th><th>총 포스팅</th><th>이웃</th><th>오늘 방문자</th></tr>
    <tr><td colspan="5" class="small">조회 결과가 없습니다.</td></tr></table></div>`},
- linkAnalysis:{body:`<div class="card"><div class="row"><input type="text" placeholder="키워드를 입력해주세요"><button class="btn">분석하기</button></div>
-   <p class="small" style="margin-top:12px">키워드와 연결된 연관 검색어의 관계와 검색량을 함께 봅니다.</p>
+ linkAnalysis:{body:`<div class="sub">연관 검색어를 키워드와 연결해 검색 의도와 확장 방향을 살펴보세요.</div>
+   <div class="linkguide">키워드와 연결된 연관 검색어를 한눈에 봅니다.<br>연관 검색어의 검색량과 경쟁도를 함께 확인하세요.<br>검색 의도와 확장 방향을 살펴보세요.</div>
+   <div class="card"><div class="row"><input type="text" placeholder="키워드를 입력해주세요"><button class="btn">분석하기</button></div>
    <div id="linkOut"></div></div>`},
  exposureLog:{body:`<div class="card"><div class="row"><input type="text" placeholder="키워드 검색"><button class="ghost">최근 수집 순</button></div>
    <table style="margin-top:16px"><tr><th>키워드</th><th>노출 영역</th><th>월 검색량</th><th>마지막 수집</th></tr>
@@ -1865,9 +1882,9 @@ PAGES.post=function(){
    <div id="postOut">${postEmpty()}</div>`;
 };
 function postEmpty(){
-  return `<div class="grid" style="grid-template-columns:1fr 1fr">
-    <div class="stat grayfill"><div class="k">제목</div><div class="v" style="font-size:15px">-</div></div>
-    <div class="stat grayfill"><div class="k">발행일</div><div class="v" style="font-size:15px">-</div></div>
+  return `<div class="card grayfill postmeta">
+    <div>제목 -</div>
+    <div>발행일 -</div>
   </div>
   <div class="card grayfill" style="margin-top:14px"><h3>진단결과 ${INFO_IC}</h3>
     <div style="text-align:center;padding:72px 0">
@@ -1951,7 +1968,7 @@ PAGES.blueOcean=function(){
   main.innerHTML=head('블루오션 키워드','')+
   `<div style="display:flex;align-items:center;margin-bottom:14px">
      <b style="font-size:16px;display:flex;align-items:center;gap:6px">블루오션 키워드 ${INFO_IC}</b>
-     <span class="small" style="margin-left:auto">랭킹 2026-W51 · 12월 7일~9일 수집 회차 기준</span>
+     <span class="small" style="margin-left:auto">랭킹 2026-W51 · 12월7일~9일 수집 회차 기준</span>
    </div>
    <div style="margin-bottom:14px">
      <b style="font-size:14px;display:flex;align-items:center;gap:4px;margin-bottom:8px">체급 ${INFO_IC}</b>
@@ -1963,17 +1980,19 @@ PAGES.blueOcean=function(){
      </div>
    </div>
    <div class="row filterrow" style="flex-wrap:nowrap;margin-bottom:8px;gap:6px">
-     <button class="ghost" style="flex:0 1 150px;font-size:13px;padding:0 10px"><span>전체 (13,292개)</span><span>▾</span></button>
+     <button class="ghost" style="flex:0 1 150px;font-size:13px;padding:0 10px"><span>전체 (13,292)</span><span>▾</span></button>
      <button class="ghost" style="flex:0 1 110px;font-size:13px;padding:0 10px"><span>추천순</span><span>▾</span></button>
      <div class="searchwrap" style="flex:1 1 120px;min-width:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" id="boSeed" placeholder="키워드 검색" style="height:44px" onkeydown="if(event.key==='Enter')blueOceanRun()"></div>
-     <select aria-label="주차 선택" style="flex:0 0 218px;min-width:218px;height:44px;font-size:13px"><option>2026-W51 · 12월 7일~9일</option><option>2026-W50</option></select>
+     <select aria-label="주차 선택" style="flex:0 0 218px;min-width:218px;height:44px;font-size:13px"><option>2026-W51 · 12월7일~9일</option><option>2026-W50</option></select>
    </div>
-   <p class="countline"><b style="color:var(--ink)">13,292개</b>·새 키워드 <b style="color:var(--ink)">3,548개</b> ${INFO_IC}</p>
+   <p class="countline">이번 주 블루오션 키워드 1,048개 · 지난주에 없던 신규 키워드 1,048개 ${INFO_IC}</p>
    
    <div class="card flatcard whitehead"><div id="boOut">
      <table><tr><th>키워드</th><th>1페이지 자리 ${INFO_IC}</th><th>월 검색량</th><th>경쟁 강도 ${INFO_IC}</th><th>6주 흐름 ${INFO_IC}</th></tr>
      <tr><td colspan="5" class="small">—</td></tr></table>
-   </div></div>`;
+     <p class="small" style="margin-top:10px">한 조건에서는 300건까지 봅니다. 주제나 검색으로 좁히면 그 안에서 다시 300건을 볼 수 있습니다.</p>
+   </div></div>
+   <div class="pager"><span>&lt;</span><span class="on">1</span><span>2</span><span>3</span><span>…</span><span>10</span><span>&gt;</span></div>`;
 };
 
 /* 5. 통합검색 영역 분석 */
@@ -2003,7 +2022,8 @@ PAGES.searchArea=function(){
      <table><tr><th>키워드 ${INFO_IC}</th><th>영역 순서 ${INFO_IC}</th><th style="text-align:right">월 검색량</th><th style="text-align:right">연속 노출 ${INFO_IC}</th></tr>
      <tr><td colspan="4" class="small">—</td></tr></table>
      <p class="small" style="margin-top:10px">한 조건에서는 300건까지 봅니다. 주제나 필터로 좁히면 그 안에서 다시 300건을 볼 수 있습니다.</p>
-   </div></div>`;
+   </div></div>
+   <div class="pager"><span>&lt;</span><span class="on">1</span><span>2</span><span>3</span><span>…</span><span>10</span><span>&gt;</span></div>`;
 };
 searchAreaRun=async function(){
   const kw=document.getElementById('saKw').value.trim();if(!kw)return;
