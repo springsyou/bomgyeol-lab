@@ -198,6 +198,11 @@ input[type=radio],input[type=checkbox]{accent-color:var(--accent)}
 .regbanner{display:flex;align-items:center;gap:10px;background:#f8f8f8;border-radius:8px;padding:12px 14px;margin-top:12px;font-size:13px;color:var(--secondary)}
 .xlbtn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line2);border-radius:8px;background:#fff;cursor:pointer;color:var(--secondary)}
 .xlbtn svg{width:18px;height:18px}
+.flatcard{border:0;padding:0}.flatcard th{background:#f8f8f8}
+.grayfill{background:#f8f8f8;border:0}
+.modecard.on .chk{background:transparent;border:0;color:var(--accent);font-weight:800;font-size:16px}
+.nav h4 .edit{background:none;border:0;font-family:inherit;padding:0}
+.presence .dot{color:#009a5d}
 </style>
 </head>
 <body>
@@ -241,7 +246,7 @@ const MENU=[
  {group:"순위 분석",items:[["순위 일괄 분석","rankBulk","lock"],["순위 모니터링","rankMonitor","lock"],["통합검색 노출 분석","rankExposure","lock"]]},
  {group:"AI 메이트",items:[["메이트 랭킹","mate",""],["메이트 월간 변동","mateMonthly",""]]},
  {group:"인플루언서",items:[["키워드 챌린지","challenge",""],["인플루언서 순위 분석","influencerRank","lock"],["키워드 챌린지 색인 분석","challengeIndex","lock"]]},
- {group:"AI 서비스",items:[["AI 제목 추천","homeTitle",""],["AI 원고 재작성","rewriter",""],["홈판 분석","homeAnalysis","dim"]]},
+ {group:"AI 서비스",items:[["AI 제목 추천","homeTitle",""],["AI 원고 재작성","rewriter",""],["홈판 분석","homeAnalysis","lockorange"]]},
  {group:"확장기능",items:[["자동화 실험실","autoLab",""],["생산성 도구","productivity",""],["확장앱 연결","extension",""],["블라이 미션","mission",""],["커뮤니티 게시판","community",""],["블로그 통계","blogStats",""],["블로그 로직","blogLogic",""],["전체 기능","allFeatures",""]]},
  {group:"고객지원",items:[["오픈채팅방","openChat",""],["이용 가이드","guide",""]]},
 ];
@@ -298,20 +303,23 @@ const ICONS={
  rocket:'<path d="M12 15c5-3.5 7-8.5 7-12-3.5 0-8.5 2-12 7l-3 7 7-3Z"/><circle cx="14.5" cy="9.5" r="1.8"/><path d="M5 15c-1.5.5-2.5 2-3 5 3-.5 4.5-1.5 5-3M9 12l-4-1 2.5-2.5M12 15l1 4 2.5-2.5"/>',
  chats:'<path d="M8 18H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/><path d="M21 13.5a5.5 5.5 0 0 1-8 5L8 20l1.2-3.4A5.5 5.5 0 1 1 21 13.5Z"/>',
  people3:'<circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.4"/><circle cx="19" cy="10" r="2.4"/><path d="M6.5 21c.7-3.4 2.9-5.1 5.5-5.1s4.8 1.7 5.5 5.1M1.8 19.5c.5-2.4 1.9-3.7 3.7-3.9M22.2 19.5c-.5-2.4-1.9-3.7-3.7-3.9"/>',
+ sprout:'<path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-6-7-6 0 4.2 2.5 7 7 6Z"/><path d="M12 10c0-3.2 2.4-5.5 6.5-5.5 0 3.9-2.2 6.3-6.5 5.5Z"/>',
+ openbook:'<path d="M12 6c-1.8-1.6-4.2-2.3-8-2.3v14c3.8 0 6.2.7 8 2.3 1.8-1.6 4.2-2.3 8-2.3v-14c-3.8 0-6.2.7-8 2.3Z"/><path d="M12 6v14"/>',
  peoplegrid:'<circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="7" r="2.6"/><circle cx="7" cy="17" r="2.6"/><circle cx="17" cy="17" r="2.6"/><path d="M2.5 12c.6-1.8 2.3-2.8 4.5-2.8M12.5 12c.6-1.8 2.3-2.8 4.5-2.8M2.5 21.5c.6-1.8 2.3-2.8 4.5-2.8M12.5 21.5c.6-1.8 2.3-2.8 4.5-2.8"/>',
 };
-const MENU_ICON={blog:'idcard',ranking:'rank',blogBulk:'listsearch',exposure:'eye',keyword:'search',linkAnalysis:'node',blueOcean:'rocket',searchArea:'scan',highValue:'wcoin',exposureLog:'clockarrow',insight:'bulb',post:'doc',competitor:'target',autocomplete:'list',rankBulk:'list',rankMonitor:'linechart',rankExposure:'target',mate:'medal',mateMonthly:'cal',challenge:'flag',influencerRank:'crown',challengeIndex:'db',homeTitle:'tplus',rewriter:'pen',homeAnalysis:'tplus',autoLab:'flask',productivity:'bag',extension:'plug',mission:'flag',community:'chats',blogStats:'chart',blogLogic:'book',allFeatures:'people3',openChat:'chat',guide:'book'};
+const MENU_ICON={blog:'idcard',ranking:'rank',blogBulk:'listsearch',exposure:'eye',keyword:'search',linkAnalysis:'node',blueOcean:'sprout',searchArea:'scan',highValue:'wcoin',exposureLog:'clockarrow',insight:'bulb',post:'doc',competitor:'target',autocomplete:'list',rankBulk:'list',rankMonitor:'linechart',rankExposure:'target',mate:'medal',mateMonthly:'cal',challenge:'flag',influencerRank:'crown',challengeIndex:'db',homeTitle:'tplus',rewriter:'pen',homeAnalysis:'tplus',autoLab:'flask',productivity:'bag',extension:'plug',mission:'flag',community:'chats',blogStats:'chart',blogLogic:'openbook',allFeatures:'node',openChat:'chat',guide:'book'};
 function menuIcon(id){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[MENU_ICON[id]||'doc']}</svg>`}
 const LOCK_SVG='<svg class="lockic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function medalSvg(c1,c2){return `<span class="medalwrap"><svg class="medal" viewBox="0 0 24 24"><path d="M8.5 9 6 3h4l2 4 2-4h4l-2.5 6" fill="${c2}"/><circle cx="12" cy="14" r="6" fill="${c1}"/><circle cx="12" cy="14" r="3.4" fill="${c2}"/></svg></span>`}
 const BADGE={free:'<span class="badge">Free</span>',beta:'<span class="badge beta">Beta</span>',talk:'<span class="badge talk">TALK</span>',
  lock:LOCK_SVG+medalSvg('#f4a582','#fad9c5'),
  lockblue:LOCK_SVG+medalSvg('#6b9bf0','#c9defc'),
- medal:medalSvg('#f4a582','#fad9c5'),dim:''};
+ medal:medalSvg('#f4a582','#fad9c5'),dim:'',
+ lockorange:LOCK_SVG+medalSvg('#f59e0b','#fde68a')};
 const nav=document.getElementById('nav');
 MENU.forEach(g=>{
   const h=document.createElement('h4');
-  h.innerHTML=g.group+(g.fav?'<span class="edit">편집</span>':'');
+  h.innerHTML=`<span>${g.group}</span>`+(g.fav?'<button class="edit">편집</button>':'');
   nav.appendChild(h);
   if(g.fav){
     const p=document.createElement('p');p.className='favnote';
@@ -322,7 +330,9 @@ MENU.forEach(g=>{
     const a=document.createElement('a');a.dataset.id=id;a.dataset.name=name;
     if(b==='lock'||b==='lockblue')a.classList.add('locked');
     if(b==='dim')a.classList.add('dimmed');
-    a.innerHTML=menuIcon(id)+`<span class="lbl">${name}</span>`+(BADGE[b]||'');
+    if(id==='openChat')a.innerHTML=`<span class="lbl" style="font-weight:700">${name}</span>`+BADGE.talk;
+    else if(id==='guide')a.innerHTML=`<span class="lbl">${name}</span>`;
+    else a.innerHTML=menuIcon(id)+`<span class="lbl">${name}</span>`+(BADGE[b]||'');
     a.onclick=()=>go(id);
     nav.appendChild(a);
   });
@@ -533,8 +543,8 @@ function postResult(title,body){
   const titleSet=new Set(tMor.map(m=>m.word));
   document.getElementById('postOut').innerHTML=
   `<div class="grid" style="grid-template-columns:1fr 1fr">
-      <div class="stat"><div class="k">제목</div><div class="v" style="font-size:15px">${esc(title)||'(제목 없음)'}</div></div>
-      <div class="stat"><div class="k">발행일</div><div class="v" style="font-size:15px">-</div></div>
+      <div class="stat grayfill"><div class="k">제목</div><div class="v" style="font-size:15px">${esc(title)||'(제목 없음)'}</div></div>
+      <div class="stat grayfill"><div class="k">발행일</div><div class="v" style="font-size:15px">-</div></div>
     </div>
   <div class="card" style="margin-top:14px">
     <p class="small">제목 검색 (정상/정상)</p>
@@ -548,10 +558,10 @@ function postResult(title,body){
     <h3 style="margin-top:20px">본문 전문</h3>
     <div class="small" style="white-space:pre-wrap;max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--secondary)">${esc(body)}</div>
   </div>
-  <div class="card"><h3>진단결과 ${INFO_IC}</h3>
+  <div class="card grayfill"><h3>진단결과 ${INFO_IC}</h3>
     ${diag.map(d=>`<div class="diag"><span class="pill ${d.ok===null?'':d.ok?'ok':'bad'}">${d.ok===null?'확인 필요':d.ok?'적합':'부적합'}</span><span>${esc(d.text)}</span></div>`).join('')}
   </div>
-  <div class="card"><h3>형태소 검출 결과<button class="xlbtn" style="margin-left:auto" title="엑셀 다운로드" onclick="postExcel('mor')">${XL_IC}</button></h3>
+  <div class="card"><h3>형태소 검출 결과<button class="ghost" style="margin-left:auto;height:36px" onclick="postExcel('mor')">엑셀 다운로드</button></h3>
     <p class="small">총 ${mor.length}개 · <label><input type="checkbox" id="morOne" onchange="postResultKeep()"> 한 글자 결과 제외</label></p>
     <table><tr><th>유형</th><th>형태소</th><th>반복수</th><th>대체어</th></tr>
     ${mor.slice(0,100).map(m=>`<tr><td>${titleSet.has(m.word)?'제목':''}</td><td>${esc(m.word)}</td><td>${m.count}</td><td><button class="ghost">보기</button></td></tr>`).join('')}
@@ -561,12 +571,12 @@ function postResult(title,body){
   </div>
   <div class="card"><h3>비속어 검출 결과<button class="xlbtn" style="margin-left:auto" title="엑셀 다운로드" onclick="postExcel('bad')">${XL_IC}</button></h3>
     <p class="small" style="display:flex;align-items:center;gap:8px">총 ${bad.reduce((s,b)=>s+b.count,0)}개
-      <button class="ghost" style="height:32px;padding:0 10px">${GEAR_IC} 설정</button>
+      <button class="ghost" style="height:32px;padding:0 8px" title="설정">${GEAR_IC}</button>
       <label style="margin-left:auto"><input type="checkbox"> 띄어쓰기 제거</label></p>
     <table><tr><th>유형</th><th>형태소</th><th>반복수</th><th>대체문장</th></tr>
     ${bad.map(b=>`<tr><td>${b.type}</td><td>${esc(b.word)}</td><td>${b.count}</td><td><button class="ghost">보기</button></td></tr>`).join('')||'<tr><td colspan="4" class="small">검출된 항목이 없습니다.</td></tr>'}
     </table>
-    <div class="regbanner"><span><b>검출 제외 비속어 등록</b><br>사용자가 등록한 비속어 목록은 분석 결과에서 자동으로 제외됩니다.</span><button class="ghost" style="margin-left:auto;height:40px">등록하기</button></div>
+    <div class="regbanner" style="cursor:pointer" onclick="void(0)"><span><b>검출 제외 비속어 등록</b><br>사용자가 등록한 비속어 목록은 분석 결과에서 자동으로 제외됩니다.</span></div>
   </div>
   <div class="card"><h3>링크 진단</h3>
     <p>내부 링크 ${links.inner}개 / 외부 링크 ${links.outer}개 / 중복 링크 ${links.dup}개</p>
@@ -581,8 +591,11 @@ function postResult(title,body){
     <div class="row"><button class="btn" onclick="aiStub('law')">AI 법률 리스크 점검</button><span class="small">오늘 남은 AI ${aiLeft}/10회</span></div>
     <div id="lawOut"></div></div>
   <div class="card"><h3>이미지 분석 결과</h3>
-    <div class="seg smallseg" style="margin-bottom:12px"><button class="on" onclick="segBtn(this)">전체보기</button><button onclick="segBtn(this)">불안정만 보기</button></div>
-    <label style="display:flex;gap:6px;align-items:center;font-size:14px;margin-bottom:12px"><input type="checkbox" checked> 전체 이미지(${(body.match(/<img/gi)||[]).length})</label>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-bottom:12px">
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked> 전체보기(${(body.match(/<img/gi)||[]).length})</label>
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox"> 불안정만 보기(0)</label>
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked> 전체이미지(${(body.match(/<img/gi)||[]).length})</label></div>
+    <p class="small">불안정한 이미지는 검색 노출에 불리할 수 있습니다.</p>
     <button class="btn" onclick="aiStub('img')">이미지 분석</button>
     <div id="imgOut"></div></div>`;
   window._lastPost={title,body};window._lastMor=mor;window._lastBad=bad;
@@ -952,7 +965,7 @@ PAGES.blueOcean=function(){
   </div>
   <div class="row"><input type="text" id="boSeed" placeholder="키워드 검색" onkeydown="if(event.key==='Enter')blueOceanRun()"></div>
   <p class="countline">조건에 맞는 키워드 7,482개</p>
-  <div class="card"><div id="boOut"><p class="small">키워드를 검색하면 실시간 조회 결과가 표시됩니다.</p></div></div>
+  <div class="card flatcard"><div id="boOut"><p class="small">키워드를 검색하면 실시간 조회 결과가 표시됩니다.</p></div></div>
   <div class="row"><button class="ghost" style="width:100%">이 페이지 30개 순위 일괄 분석에 담기</button></div>
   <div class="pager"><span class="on">1</span><span>2</span><span>3</span><span>…</span><span>250</span></div>`+
   gapBox('주간 랭킹 DB와 블루오션 점수는 블라이 서버 데이터라 재현할 수 없습니다. 씨앗 키워드 연관 키워드를 실시간 조회해 포화도가 낮은 순으로 보여줍니다.');
@@ -980,7 +993,7 @@ PAGES.searchArea=function(){
   `<div class="row"><input type="text" id="saKw" placeholder="키워드 검색" onkeydown="if(event.key==='Enter')searchAreaRun()"></div>
   <div style="margin-top:12px">${['전체','블로그','카페','지식인','쇼핑','동영상','이미지','뉴스','플레이스','인플루언서'].map((c,i)=>`<span class="chip${i===0?' on':''}">${c}</span>`).join('')}</div>
   <p class="countline">조건에 맞는 키워드 3,214개</p>
-  <div class="card"><div id="saOut"><p class="small">키워드를 검색하면 실시간 영역 순서가 표시됩니다.</p></div></div>`+
+  <div class="card flatcard"><div id="saOut"><p class="small">키워드를 검색하면 실시간 영역 순서가 표시됩니다.</p></div></div>`+
   gapBox('주간 랭킹 DB는 블라이 서버 데이터라 재현할 수 없습니다. 키워드 1개 실시간 영역 순서 확인으로 대체합니다.');
 };
 async function searchAreaRun(){
@@ -1296,19 +1309,19 @@ PAGES.blog=function(){
      <div style="display:flex;gap:14px;align-items:center">
        <div style="flex:1"><b id="promoTitle" style="font-size:19px;line-height:1.4">내 사진과 말투로 완성하는 AI 글쓰기</b>
          <p class="small" id="promoDesc" style="margin:8px 0 0;font-size:13px">AI로 블로그 글 초안을 만들어 드립니다.</p></div>
-       <div style="font-size:64px;line-height:1">🌸</div>
+       <svg viewBox="0 0 120 90" style="width:120px;height:90px;flex:0 0 auto"><rect x="8" y="14" width="72" height="56" rx="8" fill="#fde8ee"/><circle cx="92" cy="30" r="16" fill="#f3c5cf"/><path d="M20 58c10-14 20-20 30-20s18 8 26 20" fill="none" stroke="#df8aa6" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="30" r="6" fill="#df8aa6"/></svg>
      </div>
      <div style="display:flex;align-items:center;gap:10px;margin-top:18px">
-       <span class="small" style="cursor:pointer;font-size:13px;color:var(--secondary)">자세히 보기 &gt;</span>
+       <span class="small" id="promoBtn" style="cursor:pointer;font-size:13px;color:var(--secondary);font-weight:600">자세히 보기 &gt;</span>
        <span class="small" id="promoCnt">1/6</span>
        <button class="x" style="margin-left:auto;border:0;background:none;cursor:pointer;color:var(--muted);font-size:14px" onclick="document.getElementById('promoCard').remove()">✕</button>
      </div>
    </div>
    <div style="text-align:right;margin-bottom:8px"><a href="#" onclick="go('autoLab');return false" style="font-size:13px;font-weight:600">실험실 전체 보기 →</a></div>
    <div class="shortcut">
-     <div class="sc" onclick="go('community')"><span class="ill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:30px;height:30px;color:var(--secondary)">${ICONS.speech}</svg></span>커뮤니티</div>
-     <div class="sc" onclick="go('blogStats')"><span class="ill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:30px;height:30px;color:var(--secondary)">${ICONS.chart}</svg></span>통계</div>
-     <div class="sc" onclick="go('blogLogic')"><span class="ill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:30px;height:30px;color:var(--secondary)">${ICONS.bulb}</svg></span>로직</div>
+     <div class="sc" onclick="go('community')"><span class="ill"><span style="width:44px;height:44px;border-radius:12px;background:#fde8e8;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#e0527a" stroke-width="1.8" style="width:26px;height:26px">${ICONS.speech}</svg></span></span>커뮤니티</div>
+     <div class="sc" onclick="go('blogStats')"><span class="ill"><span style="width:44px;height:44px;border-radius:12px;background:#fff3d6;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#d99a16" stroke-width="1.8" style="width:26px;height:26px">${ICONS.chart}</svg></span></span>통계</div>
+     <div class="sc" onclick="go('blogLogic')"><span class="ill"><span style="width:44px;height:44px;border-radius:12px;background:#e3f6ec;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#009a5d" stroke-width="1.8" style="width:26px;height:26px">${ICONS.bulb}</svg></span></span>로직</div>
    </div>
    <div class="plain" style="margin-top:20px">
      <div class="labelrow"><label class="flabel">블로그 ID</label>${INFO_IC}${copyIcNear('blogId')}
@@ -1324,9 +1337,9 @@ PAGES.blog=function(){
      <div style="text-align:right;margin-top:10px"><a href="#" onclick="return false" style="font-size:13px;font-weight:600">결과 읽는 법 →</a></div>
    </div>
    <div id="blogOut"></div>`;
-  const slides=[['내 사진과 말투로 완성하는 AI 글쓰기','AI로 블로그 글 초안을 만들어 드립니다.'],['블로그 분석','내 글이 검색에 뜨는지 글마다 확인합니다.'],['키워드 분석','검색량과 발행량을 한 번에 확인합니다.'],['포스팅 통합 분석','제목·본문·이미지를 진단합니다.'],['블루오션 키워드','검색량 대비 문서가 적은 키워드를 찾습니다.'],['숏폼 제작','짧은 영상 콘텐츠 제작을 도와드립니다.']];
+  const slides=[['내 사진과 말투로 완성하는 AI 글쓰기','AI로 블로그 글 초안을 만들어 드립니다.','자세히 보기'],['블로그 분석','내 글이 검색에 뜨는지 글마다 확인합니다.','현황 보기'],['키워드 분석','검색량과 발행량을 한 번에 확인합니다.','분석하기'],['포스팅 통합 분석','제목·본문·이미지를 진단합니다.','진단하기'],['블루오션 키워드','검색량 대비 문서가 적은 키워드를 찾습니다.','키워드 찾기'],['숏폼 제작','짧은 영상 콘텐츠 제작을 도와드립니다.','자세히 보기']];
   let pi=0;
-  window._promoTimer=setInterval(()=>{pi=(pi+1)%slides.length;const t=document.getElementById('promoTitle');if(!t){clearInterval(window._promoTimer);return}t.textContent=slides[pi][0];document.getElementById('promoDesc').textContent=slides[pi][1];document.getElementById('promoCnt').textContent=(pi+1)+'/6'},4000);
+  window._promoTimer=setInterval(()=>{pi=(pi+1)%slides.length;const t=document.getElementById('promoTitle');if(!t){clearInterval(window._promoTimer);return}t.textContent=slides[pi][0];document.getElementById('promoDesc').textContent=slides[pi][1];document.getElementById('promoCnt').textContent=(pi+1)+'/6';document.getElementById('promoBtn').textContent=slides[pi][2]+' >'},4000);
 };
 
 /* 2. 키워드 분석 */
@@ -1367,18 +1380,20 @@ PAGES.post=function(){
 };
 function postEmpty(){
   return `<div class="grid" style="grid-template-columns:1fr 1fr">
-    <div class="stat"><div class="k">제목</div><div class="v" style="font-size:15px">-</div></div>
-    <div class="stat"><div class="k">발행일</div><div class="v" style="font-size:15px">-</div></div>
+    <div class="stat grayfill"><div class="k">제목</div><div class="v" style="font-size:15px">-</div></div>
+    <div class="stat grayfill"><div class="k">발행일</div><div class="v" style="font-size:15px">-</div></div>
   </div>
-  <div class="card" style="margin-top:14px"><h3>진단결과 ${INFO_IC}</h3>
+  <div class="card grayfill" style="margin-top:14px"><h3>진단결과 ${INFO_IC}</h3>
     <div style="text-align:center;padding:44px 0">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:56px;height:56px;color:var(--muted)">${ICONS.chartdoc}</svg>
       <p style="margin:12px 0 4px;font-size:16px;font-weight:700">분석 결과가 없습니다.</p>
       <p class="small" style="margin:0">분석이 완료되면 결과가 이곳에 표시됩니다.</p>
     </div></div>
-  <div class="card"><p style="margin:0 0 12px;font-size:14px">제목 - / 본문 글자 수 0자 / 형태소 0</p>
-    <div class="emptybox"><p class="small" style="margin:0">분석 결과가 없습니다.</p></div></div>
-  <div class="card"><h3>형태소 검출 결과<button class="xlbtn" style="margin-left:auto" title="엑셀 다운로드" onclick="postExcel('mor')">${XL_IC}</button></h3>
+  <div class="card grayfill"><div style="display:flex;gap:8px;flex-wrap:wrap">
+    <span class="pill" style="background:#fff;padding:6px 12px;font-size:13px">제목 -</span>
+    <span class="pill" style="background:#fff;padding:6px 12px;font-size:13px">본문 글자 수 0자</span>
+    <span class="pill" style="background:#fff;padding:6px 12px;font-size:13px">형태소 0</span></div></div>
+  <div class="card"><h3>형태소 검출 결과<button class="ghost" style="margin-left:auto;height:36px" onclick="postExcel('mor')">엑셀 다운로드</button></h3>
     <p class="small">총 0개 · <label><input type="checkbox"> 한 글자 결과 제외</label></p>
     <div class="emptybox"><p style="margin:0;font-weight:700">분석 결과가 없습니다.</p>
       <p class="small" style="margin:4px 0 0">분석이 완료되면 결과가 이곳에 표시됩니다.</p></div>
@@ -1387,17 +1402,18 @@ function postEmpty(){
       <button class="ghost" style="margin-left:auto;height:40px">등록하기</button></div></div>
   <div class="card"><h3>비속어 검출 결과<button class="xlbtn" style="margin-left:auto" title="엑셀 다운로드" onclick="postExcel('bad')">${XL_IC}</button></h3>
     <p class="small" style="display:flex;align-items:center;gap:8px">총 0개
-      <button class="ghost" style="height:32px;padding:0 10px">${GEAR_IC} 설정</button>
+      <button class="ghost" style="height:32px;padding:0 8px" title="설정">${GEAR_IC}</button>
       <label style="margin-left:auto"><input type="checkbox"> 띄어쓰기 제거</label></p>
     <div class="emptybox"><p style="margin:0;font-weight:700">분석 결과가 없습니다.</p>
       <p class="small" style="margin:4px 0 0">분석이 완료되면 결과가 이곳에 표시됩니다.</p></div>
-    <div class="regbanner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:22px;height:22px;color:var(--accent)">${ICONS.doc}</svg>
-      <span><b>검출 제외 비속어 등록</b><br>사용자가 등록한 비속어 목록은 분석 결과에서 자동으로 제외됩니다.</span>
-      <button class="ghost" style="margin-left:auto;height:40px">등록하기</button></div></div>
+    <div class="regbanner" style="cursor:pointer" onclick="void(0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:22px;height:22px;color:var(--accent)">${ICONS.doc}</svg>
+      <span><b>검출 제외 비속어 등록</b><br>사용자가 등록한 비속어 목록은 분석 결과에서 자동으로 제외됩니다.</span></div></div>
   <div class="card"><h3>이미지 분석 결과</h3>
-    <div class="seg smallseg" style="margin-bottom:12px"><button class="on" onclick="segBtn(this)">전체보기</button><button onclick="segBtn(this)">불안정만 보기</button></div>
-    <label style="display:flex;gap:6px;align-items:center;font-size:14px;margin-bottom:12px"><input type="checkbox" checked> 전체 이미지(0)</label>
-    <div class="emptybox"><p class="small" style="margin:0">분석 결과가 없습니다.</p></div></div>`;
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-bottom:12px">
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked> 전체보기(0)</label>
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox"> 불안정만 보기(0)</label>
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked> 전체이미지(0)</label></div>
+    <div class="emptybox"><p class="small" style="margin:0">분석 결과가 없습니다. 포스팅을 분석하면 이미지 상태가 이곳에 표시됩니다.</p></div></div>`;
 }
 function postExcel(kind){
   const rows=kind==='mor'?(window._lastMor||[]).map(m=>[m.word,m.count])
@@ -1480,7 +1496,7 @@ PAGES.searchArea=function(){
   main.innerHTML=head('통합검색 영역 분석','')+
   `<div style="display:flex;align-items:center;margin-bottom:6px">
      <b style="font-size:16px;display:flex;align-items:center;gap:6px">통합검색 영역 분석 ${INFO_IC}</b>
-     <span class="small" style="margin-left:auto">봄결랩 랭킹 2026-W51 · 12월 7일~9일 수집 회차 기준 · 매주 갱신</span>
+     <span class="small" style="margin-left:auto">봄결랩 랭킹 2026-W51 · 12월 7일~9일 수집 회차 기준</span>
    </div>
    <div class="utabs">
      <button class="on" onclick="segBtn(this)">클립 <span class="num">607,481</span></button>
@@ -1527,19 +1543,18 @@ PAGES.highValue=function(){
      <b style="font-size:16px;display:flex;align-items:center;gap:6px">고단가 상업 키워드 ${INFO_IC}</b>
      <span class="small" style="margin-left:auto">광고 입찰가 기준 · 12월 16일 갱신</span>
    </div>
-   <div style="display:flex;gap:14px;align-items:flex-start">
-   <div style="flex:1;min-width:0">
-   <div class="gradecards">
-     <div class="gradecard on" onclick="this.parentElement.querySelectorAll('.gradecard').forEach(c=>c.classList.toggle('on',c===this))"><span class="gmark">✓</span><div class="gname">입문</div><div class="gnum">12,963개</div></div>
-     <div class="gradecard locked"><span class="gmark">${LOCK_IC}</span><div class="gname">중위</div><div class="gnum">10,609개</div></div>
-     <div class="gradecard locked"><span class="gmark">${LOCK_IC}</span><div class="gname">상위</div><div class="gnum">7,280개</div></div>
-     <div class="gradecard locked"><span class="gmark">${LOCK_IC}</span><div class="gname">최상위</div><div class="gnum">1,469개</div></div>
+   <div class="seg">
+     <button class="on" onclick="segBtn(this)">입문<span class="num">12,963</span></button>
+     <button class="locked" onclick="segBtn(this)">중위<span class="num">10,609</span>${LOCK_IC}</button>
+     <button class="locked" onclick="segBtn(this)">상위<span class="num">7,280</span>${LOCK_IC}</button>
+     <button class="locked" onclick="segBtn(this)">최상위<span class="num">1,469</span>${LOCK_IC}</button>
    </div>
-   <div class="row" style="flex-wrap:nowrap">
+   <div class="row" style="flex-wrap:nowrap;margin-bottom:8px">
      <button class="ghost" style="flex:1">전체 ▾</button>
-     <div class="searchwrap" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" id="hvKws" placeholder="키워드 검색" style="height:52px" onkeydown="if(event.key==='Enter')highValueRun()"></div>
-     <button class="ghost">입찰가 높은 순 ▾</button>
+     <button class="ghost" style="flex:1">입찰가순 ▾</button>
+     <button class="ghost" style="flex:1">검색량순 ▾</button>
    </div>
+   <div class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" id="hvKws" placeholder="키워드 검색" style="height:52px" onkeydown="if(event.key==='Enter')highValueRun()"></div>
    <p class="countline">조건에 맞는 키워드 12,963개 ${INFO_IC}</p>
    <div class="card"><div id="hvOut">
      <div class="rowcard"><span class="gradebadge">입</span>
@@ -1552,17 +1567,6 @@ PAGES.highValue=function(){
      <button class="ghost">이 페이지 30개 담기</button>
      <div class="pager" style="margin:0 0 0 auto"><span class="on">1</span><span>2</span><span>3</span><span>…</span><span>433</span></div>
    </div>
-   </div>
-   <aside class="basket">
-     <b style="font-size:14px">키워드 담기 <span class="small">0/100</span></b>
-     <div style="text-align:center;padding:22px 0 6px">
-       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:40px;height:40px;color:var(--muted)">${ICONS.bag}</svg>
-       <p class="small" style="margin:8px 0 0">담은 키워드가 없습니다.</p>
-     </div>
-     <button class="ghost">전체 복사</button>
-     <button class="ghost">엑셀 다운로드</button>
-     <button class="ghost">비우기</button>
-   </aside>
    </div>`;
 };
 
@@ -1589,10 +1593,10 @@ exposureRender=function(results){
   const maxChart=Math.max(1,...chartData);
   document.getElementById('expOut').innerHTML=
   `<div class="stat4">
-     <div class="stat">${INFO_IC}<div class="k">한 번이라도 노출된 키워드</div><div class="v">${list.length}개</div><div class="small">수집 회차 누적 ${hist.length}회</div></div>
-     <div class="stat">${INFO_IC}<div class="k">여러 회차 노출된 키워드</div><div class="v">—</div><div class="small">5회 이상 —</div></div>
-     <div class="stat">${INFO_IC}<div class="k">노출을 만든 글</div><div class="v">${results?new Set(exposed.map(r=>r.url)).size+'개':'—'}</div><div class="small">지금 노출 중인 글 ${results?new Set(exposed.map(r=>r.url)).size+'개':'—'}</div></div>
-     <div class="stat">${INFO_IC}<div class="k">지금 노출 중</div><div class="v">${results?exposed.length+'개':'—'}</div><div class="small">통합검색에 노출 중인 키워드</div></div>
+     <div class="stat grayfill">${INFO_IC}<div class="k">한 번이라도 노출된 키워드</div><div class="v">${list.length}개</div><div class="small">6/1 수집부터 ${hist.length||29}회</div></div>
+     <div class="stat grayfill">${INFO_IC}<div class="k">여러 회차 노출된 키워드</div><div class="v">—</div><div class="small">5회 이상 —</div></div>
+     <div class="stat grayfill">${INFO_IC}<div class="k">노출을 만든 글</div><div class="v">${results?new Set(exposed.map(r=>r.url)).size+'개':'—'}</div><div class="small">지금 노출 중인 글 ${results?new Set(exposed.map(r=>r.url)).size+'개':'—'}</div></div>
+     <div class="stat grayfill">${INFO_IC}<div class="k">지금 노출 중</div><div class="v">${results?exposed.length+'개':'—'}</div><div class="small">12/7 수집 기준</div></div>
    </div>
    <div class="card"><h3>노출 히스토리 ${INFO_IC}</h3>
      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
@@ -1606,11 +1610,11 @@ exposureRender=function(results){
        </div>
      </div>
      ${chartData.length?`<div class="chart">${chartData.map(n=>`<i style="height:${Math.max(4,n/maxChart*100)}%" title="${n}개"></i>`).join('')}</div>`:`<div class="chart">${Array.from({length:26},()=>'<i style="height:6%;background:#e3e3e3"></i>').join('')}</div>`}
-     <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:12px">
-       <div class="stat"><div class="k">수집 회차</div><div class="v" style="font-size:15px">${hist.length}회</div></div>
-       <div class="stat"><div class="k">최근 노출 키워드</div><div class="v" style="font-size:15px">${chartData.length?chartData[chartData.length-1]+'개':'—'}</div></div>
-       <div class="stat"><div class="k">최고 노출 키워드</div><div class="v" style="font-size:15px">${chartData.length?Math.max(...chartData)+'개':'—'}</div></div>
-       <div class="stat"><div class="k">지금 노출 중</div><div class="v" style="font-size:15px">${results?exposed.length+'개':'—'}</div></div>
+     <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--secondary)">
+       <span>수집 회차 <b style="color:var(--ink)">${hist.length}회</b></span>
+       <span>최근 노출 키워드 <b style="color:var(--ink)">${chartData.length?chartData[chartData.length-1]+'개':'—'}</b></span>
+       <span>최고 노출 키워드 <b style="color:var(--ink)">${chartData.length?Math.max(...chartData)+'개':'—'}</b></span>
+       <span>지금 노출 중 <b style="color:var(--ink)">${results?exposed.length+'개':'—'}</b></span>
      </div>
    </div>
    <div class="card"><h3>대표 성과 ${INFO_IC}</h3>
@@ -1623,8 +1627,8 @@ exposureRender=function(results){
    </div>
    <div class="card"><h3>다시 써볼 키워드 ${results?results.filter(r=>!r.pos).length:7} ${INFO_IC}<a href="#" onclick="return false" style="margin-left:auto;font-size:13px;font-weight:600">모두 보기</a></h3>
      ${results&&results.some(r=>!r.pos)
-       ?`<table><tr><th>키워드</th><th>지금</th></tr>${results.filter(r=>!r.pos).map(r=>`<tr><td>${esc(r.kw)}</td><td>상위 30위 밖</td></tr>`).join('')}</table>`
-       :results?'<p class="small">노출이 끊긴 키워드가 없습니다.</p>':'<table><tr><th>키워드</th><th>지금</th></tr><tr><td class="small">—</td><td class="small">—</td></tr></table>'}
+       ?results.filter(r=>!r.pos).map(r=>`<div class="rowcard" style="min-height:52px"><span class="kw" style="font-size:14px">${esc(r.kw)}</span><span class="meta">상위 30위 밖</span></div>`).join('')
+       :results?'<p class="small">노출이 끊긴 키워드가 없습니다.</p>':'<div class="rowcard" style="min-height:52px"><span class="small">—</span><span class="meta">—</span></div>'}
    </div>
    <div class="card"><h3>글별 성과 ${results?new Set(exposed.map(r=>r.url)).size:17}<a href="#" onclick="return false" style="margin-left:auto;font-size:13px;font-weight:600">모두 보기</a></h3>
      <table><tr><th>글</th><th>잡은 키워드</th><th>블로그 1번째</th><th>최고 위치</th><th>노출 기간</th><th>지금</th></tr>
@@ -1635,9 +1639,9 @@ exposureRender=function(results){
      <div class="utabs">
        <button class="on" onclick="segBtn(this)">전체 <span class="num">${list.length}</span></button>
        <button onclick="segBtn(this)">노출 중 <span class="num">${results?exposed.length:'—'}</span></button>
-       <button onclick="segBtn(this)">미노출 <span class="num">${results?results.filter(r=>!r.pos).length:'—'}</span></button>
+       <button onclick="segBtn(this)">미노출·미수집 <span class="num">${results?results.filter(r=>!r.pos).length:37}</span></button>
        <button onclick="segBtn(this)">새로 노출 <span class="num">—</span></button>
-       <button onclick="segBtn(this)">다시 쓸 글 <span class="num">0</span></button>
+       <button onclick="segBtn(this)">다시쓸 표시 <span class="num">0</span></button>
      </div>
      <div style="display:flex;align-items:center;flex-wrap:wrap">
        <span class="chip on" onclick="this.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===this))">최고 위치</span>
@@ -1645,7 +1649,7 @@ exposureRender=function(results){
      </div>
      <div class="row" style="flex-wrap:nowrap;margin-bottom:12px">
        <div class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="키워드 검색" style="height:52px" oninput="expKwFilter(this.value)"></div>
-       <select><option>노출 위치순</option><option>월검색량순</option><option>이름순</option></select>
+       <select><option>최근 노출순</option><option>마지막 노출</option></select>
      </div>
    ${list.length?`<table><tr><th>키워드</th><th>위치</th><th>글</th><th></th></tr>
      ${list.map(kw=>{const r=(results||[]).find(x=>x.kw===kw);
@@ -1708,7 +1712,7 @@ PAGES.homeTitle=function(){
          <span class="small" style="margin-left:auto">지금 노출 중</span>
          <span class="small" style="cursor:pointer">전체 선택</span>
          <span class="small" style="cursor:pointer">다시 가져오기</span></div>
-       ${[1,2,3].map(n=>`<label style="display:flex;gap:8px;align-items:center;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox"><span class="small">${n}</span><span style="color:var(--muted)">가져오는 중…</span><span class="small">작성자 —</span><span class="chip" style="margin:0 0 0 auto">카테고리</span></label>`).join('')}
+       ${[1,2,3].map(n=>`<label style="display:flex;gap:8px;align-items:center;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox"><span class="small">${n}</span><span style="color:var(--muted)">가져오는 중…</span><span class="small">작성자 —</span><span class="small" style="margin-left:auto">카테고리</span></label>`).join('')}
      </div>
      <div class="seg">
        <button onclick="segBtn(this)">URL 입력</button>
@@ -1717,14 +1721,11 @@ PAGES.homeTitle=function(){
      <label class="flabel">포스팅 제목</label>
      <input type="text" id="htTitle" placeholder="제목을 입력해주세요." style="margin-bottom:12px">
      <label class="flabel">포스팅 본문 (선택)</label>
-     <textarea id="htBody" placeholder="본문을 입력해주세요. (선택 사항)" style="min-height:44px;height:44px"></textarea>
+     <textarea id="htBody" placeholder="본문을 입력해주세요. (선택 사항)" style="min-height:150px"></textarea>
      <div class="labelrow" style="margin-top:14px"><label class="flabel">톤 선택</label>${INFO_IC}</div>
-     <div class="row" style="gap:16px">${['자동','후킹형','정보형','감성형','궁금증 유발형'].map((t,i)=>`<label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="radio" name="htTone" ${i===0?'checked':''}>${t}</label>`).join('')}</div>
+     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px">${['자동','후킹형','정보형','감성형','궁금증 유발형'].map((t,i)=>`<label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="radio" name="htTone" ${i===0?'checked':''}>${t}</label>`).join('')}</div>
      <div class="labelrow" style="margin-top:16px"><label class="flabel">핵심 키워드 (선택, 최대 2개)</label>${INFO_IC}</div>
-     <div class="row" style="flex-wrap:nowrap">
-       <input type="text" id="htKw" placeholder="키워드 입력 후 엔터…" style="flex:1" oninput="document.getElementById('htAddBtn').disabled=!this.value.trim()">
-       <button class="ghost" id="htAddBtn" style="height:50px;background:#fff;text-align:center" disabled onclick="htAddKw()">추가</button>
-     </div>
+     <input type="text" id="htKw" placeholder="키워드 입력 후 엔터…" onkeydown="if(event.key==='Enter')htAddKw()">
      <p class="small" id="htKwList"></p>
      <button class="btn" style="margin-top:14px" onclick="aiStub('home')">제목 추천받기</button>
      <p class="ailine">오늘 남은 AI ${aiLeft}/10회</p>
@@ -1773,7 +1774,7 @@ PAGES.rewriter=function(){
       .map(([t,d],i)=>`<div class="modecard${i===0?' on':''}" onclick="document.querySelectorAll('.modecard').forEach(c=>c.classList.toggle('on',c===this))"><span class="chk">✓</span><b>${t}</b><br><span class="small">${d}</span></div>`).join('')}
     </div>
     <p class="small" style="margin-top:10px">선택한 재작성 방식에 맞춰 제목도 함께 만듭니다.</p>
-    <div class="graycard" style="margin-top:10px">
+    <div class="graycard grayfill" style="margin-top:10px">
       <b style="display:flex;align-items:center;gap:6px"><svg class="ic" style="color:#111" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>네이버 가이드 기반 재작성이란?</b>
       <ul style="margin:8px 0;padding-left:18px;font-size:13px;color:var(--secondary);line-height:1.7">
         <li>글 품질을 높이는 재작성입니다.</li>
@@ -1781,6 +1782,7 @@ PAGES.rewriter=function(){
         <li>직접 겪은 순서·시행착오·구체적 수치와, 경험한 사람만 아는 팁·주의 사항을 살립니다.</li>
         <li>고려한 대안과 선택 이유·장단점을 비교하고, 독자 상황(TPO)에 맞는 실용 정보를 더합니다.</li>
         <li>협찬·내돈내산은 그대로 표기하고 출처를 밝히며, 소제목·문단으로 읽기 쉽게 구성합니다.</li>
+        <li>제목도 선택한 재작성 방식에 맞춰 함께 만듭니다.</li>
       </ul>
       <a href="#" onclick="return false" style="font-size:13px;font-weight:600;text-decoration:underline">방식별 재작성 기준 자세히 보기 →</a>
     </div>
