@@ -416,6 +416,22 @@ main[data-page="blueOcean"] .filterrow .ghost,main[data-page="searchArea"] .filt
 main[data-page="blueOcean"] .filterrow .searchwrap,main[data-page="searchArea"] .filterrow .searchwrap{flex:0 1 260px!important}
 main[data-page="blueOcean"] .filterrow select,main[data-page="searchArea"] .filterrow select{flex:0 1 240px!important}
 .seg.hvseg button .lk{order:-1}
+/* 재대조 29차 */
+.main{max-width:min(596px,calc(100% - 96px))}
+html,body,.content,.main,.sidebar,.nav{scrollbar-width:thin;scrollbar-color:#e8e8e8 transparent}
+body::-webkit-scrollbar,.content::-webkit-scrollbar,.main::-webkit-scrollbar,.sidebar::-webkit-scrollbar,.nav::-webkit-scrollbar{width:4px}
+body::-webkit-scrollbar-track,.content::-webkit-scrollbar-track,.main::-webkit-scrollbar-track,.sidebar::-webkit-scrollbar-track,.nav::-webkit-scrollbar-track{background:transparent}
+body::-webkit-scrollbar-thumb,.content::-webkit-scrollbar-thumb,.main::-webkit-scrollbar-thumb,.sidebar::-webkit-scrollbar-thumb,.nav::-webkit-scrollbar-thumb{background:#e8e8e8;border-radius:99px}
+.hanjultalk{width:64px;height:64px;right:20px;bottom:16px}
+.hanjultalk svg{width:28px;height:28px}
+.nav .badge.talk{height:14px;font-size:9px;padding:0 4px}
+main[data-page="blueOcean"] .flatcard,main[data-page="searchArea"] .flatcard,main[data-page="highValue"] .flatcard{background:#f7f7f7;border:1px solid var(--line);border-radius:12px;padding:14px 18px;box-shadow:none}
+main[data-page="blueOcean"] .flatcard th,main[data-page="searchArea"] .flatcard th,main[data-page="highValue"] .flatcard th{background:transparent;border-bottom:1.5px solid var(--line2)}
+.seg.hvseg button .lk{order:0}
+.repgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:6px}
+.repcell{display:flex;flex-direction:column;gap:3px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.repcell .rk{font-size:12.5px;color:var(--secondary);font-weight:600}
+.repcell b{font-size:15px}
 </style>
 </head>
 <body>
@@ -540,10 +556,10 @@ const ICONS={
  nodenet:'<circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="5" r="2.4"/><circle cx="19.5" cy="5" r="2.4"/><circle cx="4.5" cy="19" r="2.4"/><circle cx="19.5" cy="19" r="2.4"/><path d="m6.3 6.5 3.4 3.4M17.7 6.5l-3.4 3.4M6.3 17.5l3.4-3.4M17.7 17.5l-3.4-3.4"/>',
  bracketdash:'<path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/><path d="M8.5 8h7M8.5 12h7M8.5 16h7" stroke-dasharray="2.4 2.4"/>',
  targetonly:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>',
- stackedlist:'<path d="M7 4h13M7 9h13M7 14h13M7 19h13"/><path d="M3 4h.01M3 9h.01M3 14h.01M3 19h.01" stroke-width="3"/><path d="m5 21-2-1.5V6L5 4.5" opacity=".45"/>',
+ stackedlist:'<rect x="7" y="7" width="14" height="14" rx="2"/><path d="M17 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/><path d="M10.5 11.5h7M10.5 15.5h7M10.5 19.5h4"/>',
  peoplegrid:'<circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="7" r="2.6"/><circle cx="7" cy="17" r="2.6"/><circle cx="17" cy="17" r="2.6"/><path d="M2.5 12c.6-1.8 2.3-2.8 4.5-2.8M12.5 12c.6-1.8 2.3-2.8 4.5-2.8M2.5 21.5c.6-1.8 2.3-2.8 4.5-2.8M12.5 21.5c.6-1.8 2.3-2.8 4.5-2.8"/>',
 };
-const MENU_ICON={blog:'browserwin',ranking:'rank',blogBulk:'listsearch',exposure:'eye',keyword:'search',linkAnalysis:'nodenet',blueOcean:'personsprout',searchArea:'scan',highValue:'wcoin',exposureLog:'clockarrow',insight:'bulb',post:'doc',competitor:'target',autocomplete:'listsearch',rankBulk:'stackedlist',rankMonitor:'linechart',rankExposure:'targetonly',mate:'medal',mateMonthly:'callines',challenge:'flag',influencerRank:'crown',challengeIndex:'db',homeTitle:'tplus',rewriter:'pen',homeAnalysis:'tplus',autoLab:'flask',productivity:'bag',extension:'plug',mission:'flag',community:'bubbles2',blogStats:'barchart',blogLogic:'openbook',allFeatures:'personnode',openChat:'chat',guide:'book'};
+const MENU_ICON={blog:'chartdoc',ranking:'rank',blogBulk:'listsearch',exposure:'eye',keyword:'search',linkAnalysis:'nodenet',blueOcean:'sprout',searchArea:'scan',highValue:'wcoin',exposureLog:'clockarrow',insight:'bulb',post:'doc',competitor:'target',autocomplete:'listsearch',rankBulk:'stackedlist',rankMonitor:'linechart',rankExposure:'targetonly',mate:'medal',mateMonthly:'callines',challenge:'flag',influencerRank:'crown',challengeIndex:'db',homeTitle:'tplus',rewriter:'pen',homeAnalysis:'tplus',autoLab:'flask',productivity:'bag',extension:'plug',mission:'flag',community:'bubbles2',blogStats:'barchart',blogLogic:'openbook',allFeatures:'personnode',openChat:'chat',guide:'book'};
 function menuIcon(id){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[MENU_ICON[id]||'doc']}</svg>`}
 const LOCK_SVG='<svg class="lockic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function medalSvg(c1,c2){return `<span class="medalwrap"><svg class="medal" viewBox="0 0 24 24"><path d="m8 12-2.5 8L12 16.5 18.5 20 16 12" fill="${c2}" opacity=".9"/><circle cx="12" cy="9.5" r="6" fill="${c1}"/><circle cx="12" cy="9.5" r="6" fill="none" stroke="${c2}" stroke-width="1.2" stroke-dasharray="2.2 2"/><circle cx="12" cy="9.5" r="2.6" fill="#fff" opacity=".7"/></svg></span>`}
@@ -1782,9 +1798,9 @@ PAGES.highValue=function(){
    </div>
    <div class="seg hvseg">
      <button class="on" onclick="segBtn(this)">입문 <span class="num">12,963</span></button>
-     <button class="locked" onclick="segBtn(this)">중위 <span class="num">10,609</span>${LOCK_IC}</button>
-     <button class="locked" onclick="segBtn(this)">상위 <span class="num">7,280</span>${LOCK_IC}</button>
-     <button class="locked" onclick="segBtn(this)">최상위 <span class="num">1,469</span>${LOCK_IC}</button>
+     <button class="locked" onclick="segBtn(this)">중위 ${LOCK_IC}<span class="num">10,609</span></button>
+     <button class="locked" onclick="segBtn(this)">상위 ${LOCK_IC}<span class="num">7,280</span></button>
+     <button class="locked" onclick="segBtn(this)">최상위 ${LOCK_IC}<span class="num">1,469</span></button>
    </div>
    <div class="row filterrow" style="flex-wrap:nowrap;margin-bottom:8px">
      <button class="ghost" style="flex:0 1 110px"><span>전체</span><span>▾</span></button>
@@ -1843,12 +1859,12 @@ exposureRender=function(results){
      </div>
    </div>
    <div class="card grayfill expgray"><h3>대표 성과 ${INFO_IC}</h3>
-     <table class="reptable">
-       <tr><th style="width:220px">가장 큰 키워드</th><td>—</td></tr>
-       <tr><th>가장 오래 버틴 키워드</th><td>—</td></tr>
-       <tr><th>블로그 글 중 맨 위였던 키워드</th><td>${results?results.filter(r=>r.pos===1).length+'개':'—'}</td></tr>
-       <tr><th>키워드를 가장 많이 잡은 글</th><td>—</td></tr>
-     </table>
+     <div class="repgrid">
+       <div class="repcell"><span class="rk">가장 큰 키워드</span><b>—</b></div>
+       <div class="repcell"><span class="rk">가장 오래 버틴 키워드</span><b>—</b></div>
+       <div class="repcell"><span class="rk">블로그 글 중 맨 위였던 키워드</span><b>${results?results.filter(r=>r.pos===1).length+'개':'—'}</b></div>
+       <div class="repcell"><span class="rk">키워드를 가장 많이 잡은 글</span><b>—</b></div>
+     </div>
    </div>
    <div class="card grayfill"><h3>다시 써볼 키워드 ${results?results.filter(r=>!r.pos).length:7} ${INFO_IC}<a href="#" onclick="return false" style="margin-left:auto;font-size:13px;font-weight:600">모두 보기</a></h3>
      ${results&&results.some(r=>!r.pos)
@@ -1874,7 +1890,7 @@ exposureRender=function(results){
      </div>
      <div style="display:flex;align-items:center;flex-wrap:wrap">
        <span style="font-size:13px;font-weight:600;margin:0 8px 6px 0">월 검색량</span>
-       ${['전체','1만 이상','1천~1만','1천 미만'].map((c,i)=>`<span class="chip whitechip${i===0?' on':''}" onclick="this.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===this))">${c}</span>`).join('')}
+       ${['전체','1천 미만','1천~1만','1만 이상'].map((c,i)=>`<span class="chip whitechip${i===0?' on':''}" onclick="this.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===this))">${c}</span>`).join('')}
      </div>
      <div class="row" style="flex-wrap:nowrap;margin-bottom:12px">
        <div class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="키워드 검색" style="height:48px" oninput="expKwFilter(this.value)"></div>
