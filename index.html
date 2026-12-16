@@ -926,12 +926,11 @@ const STUB_SCREENS={
    <table style="margin-top:16px"><tr><th>블로그 ID</th><th>지수 등급</th><th>총 포스팅</th><th>이웃</th><th>오늘 방문자</th></tr>
    <tr><td colspan="5" class="small">조회 결과가 없습니다.</td></tr></table></div>`},
  linkAnalysis:{body:`<div class="sub">연관 검색어를 키워드와 연결해 검색 의도와 확장 방향을 살펴보세요.</div>
-   <div class="linkguide">키워드와 연결된 연관 검색어를 한눈에 봅니다.<br>연관 검색어의 검색량과 경쟁도를 함께 확인하세요.<br>검색 의도와 확장 방향을 살펴보세요.</div>
-   <div class="card"><div class="row"><input type="text" placeholder="키워드를 입력해주세요"><button class="btn">분석하기</button></div>
+   <div class="linkguide">키워드와 연결된 연관 검색어를 한눈에 봅니다.<br>연관 검색어의 검색량과 경쟁도를 함께 확인하고 검색 의도와 확장 방향을 살펴보세요.</div>
+   <div class="card"><div class="row" style="max-width:560px;margin:0 auto"><input type="text" placeholder="키워드를 입력해주세요"><button class="btn">분석하기</button></div>
    <div id="linkOut"></div></div>`},
- exposureLog:{body:`<div class="card"><div class="row"><input type="text" placeholder="키워드 검색"><button class="ghost">최근 수집 순</button></div>
-   <table style="margin-top:16px"><tr><th>키워드</th><th>노출 영역</th><th>월 검색량</th><th>마지막 수집</th></tr>
-   <tr><td colspan="4" class="small">노출 내역이 없습니다.</td></tr></table></div>`},
+ exposureLog:{body:`<div class="card"><div class="row"><input type="text" placeholder="키워드를 입력해주세요"><button class="btn">보기</button></div>
+   <p class="small" style="margin-top:12px">통합검색 기준</p></div>`},
  insight:{premium:'키워드 인사이트는 Premium 이용권에서 쓸 수 있습니다.',body:`<div class="card"><div class="row"><input type="text" placeholder="키워드를 입력해주세요"><button class="btn">분석하기</button></div></div>`},
  rankBulk:{premium:'순위 일괄 분석은 Premium 이용권에서 쓸 수 있습니다.',body:`<div class="card"><p class="small">키워드를 최대 30개까지 입력하면 통합검색 노출 순위와 AI 브리핑 출처 여부를 한 번에 확인합니다.</p>
    <textarea placeholder="키워드를 한 줄에 하나씩 입력해주세요. (최대 30개)" style="min-height:110px"></textarea>
@@ -1189,7 +1188,7 @@ PAGES.blog=function(){
      <label class="flabel">블로그 ID</label>
      <div class="row" style="margin-bottom:8px"><select><option>30개</option></select><select><option>1페이지</option></select></div>
      <div class="row">
-       <input type="text" id="blogId" placeholder="분석할 네이버 블로그 ID를 입력해주세요">
+       <input type="text" id="blogId" placeholder="네이버 블로그 ID를 입력해주세요">
        <button class="btn" onclick="blogRun()">분석하기</button>
      </div>
    </div>
@@ -1827,7 +1826,7 @@ PAGES.blog=function(){
    </div>
    <div class="plain" style="margin-top:20px">
      <div class="labelrow"><label class="flabel">블로그 ID</label>${INFO_IC}${copyIcNear('blogId')}<button class="ghost" style="height:36px;margin-left:auto;font-size:13px">30개 · 1페이지 ⌄</button></div>
-     <input type="text" id="blogId" placeholder="분석할 네이버 블로그 ID를 입력해주세요" style="height:48px">
+     <input type="text" id="blogId" placeholder="네이버 블로그 ID를 입력해주세요" style="height:48px">
      <button class="btn" style="height:48px;margin-top:10px" onclick="blogRun()">분석하기</button>
      <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="histlink" style="text-decoration:none;margin:0">분석 내역 ⌄</button></div>
    </div>
@@ -1882,9 +1881,9 @@ PAGES.post=function(){
    <div id="postOut">${postEmpty()}</div>`;
 };
 function postEmpty(){
-  return `<div class="card grayfill postmeta">
-    <div>제목 -</div>
-    <div>발행일 -</div>
+  return `<div class="postmeta" style="display:flex;gap:14px">
+    <div class="card grayfill" style="flex:1">제목 -</div>
+    <div class="card grayfill" style="flex:1">발행일 -</div>
   </div>
   <div class="card grayfill" style="margin-top:14px"><h3>진단결과 ${INFO_IC}</h3>
     <div style="text-align:center;padding:72px 0">
@@ -1985,7 +1984,7 @@ PAGES.blueOcean=function(){
      <div class="searchwrap" style="flex:1 1 120px;min-width:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" id="boSeed" placeholder="키워드 검색" style="height:44px" onkeydown="if(event.key==='Enter')blueOceanRun()"></div>
      <select aria-label="주차 선택" style="flex:0 0 218px;min-width:218px;height:44px;font-size:13px"><option>2026-W51 · 12월7일~9일</option><option>2026-W50</option></select>
    </div>
-   <p class="countline">이번 주 블루오션 키워드 1,048개 · 지난주에 없던 신규 키워드 1,048개 ${INFO_IC}</p>
+   <p class="countline">이번 주 블루오션 키워드 13,292개 · 지난주에 없던 신규 키워드 3,548개 ${INFO_IC}</p>
    
    <div class="card flatcard whitehead"><div id="boOut">
      <table><tr><th>키워드</th><th>1페이지 자리 ${INFO_IC}</th><th>월 검색량</th><th>경쟁 강도 ${INFO_IC}</th><th>6주 흐름 ${INFO_IC}</th></tr>
