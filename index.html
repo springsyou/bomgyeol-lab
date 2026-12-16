@@ -816,11 +816,13 @@ const MENU_ICON={blog:'browserwin',ranking:'medal',blogBulk:'layers',exposure:'e
 function menuIcon(id){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICONS[MENU_ICON[id]||'doc']}</svg>`}
 const LOCK_SVG='<svg class="lockic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function medalSvg(c1,c2){return `<span class="medalwrap"><svg class="medal" viewBox="0 0 24 24"><path d="M8.6 13.2 6.2 21.5l3.4-1.7 1.5 2.2 1.9-6.2" fill="${c2}" opacity=".75"/><path d="M15.4 13.2l2.4 8.3-3.4-1.7-1.5 2.2-1.9-6.2" fill="${c2}" opacity=".55"/><circle cx="12" cy="9.3" r="6.7" fill="${c1}"/><circle cx="12" cy="9.3" r="6.7" fill="none" stroke="${c2}" stroke-width="2.6" stroke-dasharray="2.2 1.55"/><circle cx="12" cy="9.3" r="4.4" fill="${c1}" stroke="${c2}" stroke-width="1.2"/><circle cx="12" cy="9.3" r="2" fill="none" stroke="${c2}" stroke-width="1.1" opacity=".8"/></svg></span>`}
+const TROPHY_SVG='<span class="medalwrap"><svg class="medal" viewBox="0 0 24 24" fill="none" stroke="#e8c39a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" fill="#fdf0dd"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></span>';
+const BLUESTAR_SVG='<span class="medalwrap"><svg class="medal" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8L12 3Z" fill="#4a90e2"/></svg></span>';
 const BADGE={free:'<span class="badge">Free</span>',beta:'<span class="badge beta">Beta</span>',talk:'<span class="badge talk">TALK</span>',
- lock:LOCK_SVG+medalSvg('#fde3c2','#f08c1e'),
- lockblue:LOCK_SVG+medalSvg('#fde3c2','#f08c1e'),
- medal:medalSvg('#fde3c2','#f08c1e'),lockmedal:LOCK_SVG+medalSvg('#fde3c2','#f08c1e'),dim:'',
- lockorange:LOCK_SVG+medalSvg('#fde3c2','#f08c1e')};
+ lock:LOCK_SVG+TROPHY_SVG,
+ lockblue:LOCK_SVG+BLUESTAR_SVG,
+ medal:TROPHY_SVG,lockmedal:LOCK_SVG+TROPHY_SVG,dim:'',
+ lockorange:LOCK_SVG+TROPHY_SVG};
 const nav=document.getElementById('nav');
 MENU.forEach(g=>{
   const h=document.createElement('h4');
@@ -835,7 +837,8 @@ MENU.forEach(g=>{
     const a=document.createElement('a');a.dataset.id=id;a.dataset.name=name;
     if(b==='lock'||b==='lockblue'||b==='lockmedal')a.classList.add('locked');
     if(b==='dim')a.classList.add('dimmed');
-    if(id==='openChat')a.innerHTML=menuIcon(id)+`<span class="lbl">${name}</span>`;
+    if(['mission','community','blogStats','blogLogic','allFeatures'].includes(id))a.style.fontWeight='700';
+    if(id==='openChat')a.innerHTML=menuIcon(id)+`<span class="lbl">${name}</span>`+BADGE.talk;
     else if(id==='guide')a.innerHTML=`<span class="lbl">${name}</span>`;
     else a.innerHTML=menuIcon(id)+`<span class="lbl">${name}</span>`+(BADGE[b]||'');
     a.onclick=()=>go(id);
@@ -947,16 +950,17 @@ const STUB_SCREENS={
  rankExposure:{premium:'통합검색 노출 분석은 Premium 이용권에서 쓸 수 있습니다.',body:`<div class="card"><div class="row"><input type="text" placeholder="블로그 ID 또는 주소를 입력해주세요"><button class="btn">분석하기</button></div>
    <table style="margin-top:16px"><tr><th>키워드</th><th>노출 영역</th><th>순위</th><th>월 검색량</th></tr>
    <tr><td colspan="4" class="small">분석 결과가 없습니다.</td></tr></table></div>`},
- mate:{body:`<div class="card"><p class="small">네이버 AI 브리핑에 글이 자주 인용되는 블로그, 네이버 메이트 명단과 변동을 봅니다.</p>
-   <div class="row"><input type="text" placeholder="블로그 ID 검색"><button class="ghost">인용 많은 순</button></div>
-   <table style="margin-top:16px"><tr><th>순위</th><th>블로그</th><th>주제</th><th>AI 브리핑 인용</th><th>변동</th></tr>
-   <tr><td colspan="5" class="small">명단이 없습니다.</td></tr></table></div>`},
+ mate:{body:`<div class="tabs" style="display:flex;gap:8px;margin-bottom:14px"><button class="btn" style="height:38px">주간</button><button class="ghost" style="height:38px">월간</button><button class="ghost" style="height:38px">누적</button></div>
+   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px">${[1,2,3].map(r=>`<div class="card" style="text-align:center;margin:0"><div style="font-size:22px;font-weight:800;color:var(--accent)">${r}위</div><div style="font-weight:700;margin:6px 0">—</div><p class="small">AI 브리핑 인용 —</p></div>`).join('')}</div>
+   <div class="card"><table><tr><th>순위</th><th>블로그</th><th>주제</th><th>AI 브리핑 인용</th><th>변동</th></tr>
+   <tr><td colspan="5" class="small">—</td></tr></table></div>`},
  mateMonthly:{body:`<div class="card"><div class="row"><input type="text" placeholder="블로그 ID 검색"></div>
    <table style="margin-top:16px"><tr><th>순위</th><th>블로그</th><th>주제</th><th>월간 변동</th></tr>
    <tr><td colspan="4" class="small">명단이 없습니다.</td></tr></table></div>`},
- challenge:{body:`<div class="card"><div class="row"><input type="text" placeholder="키워드를 입력해주세요"></div>
-   <table style="margin-top:16px"><tr><th>키워드</th><th>주제</th><th>참여</th><th>마감</th></tr>
-   <tr><td colspan="4" class="small">진행 중인 챌린지가 없습니다.</td></tr></table></div>`},
+ challenge:{body:`<div class="card"><h3>내 챌린지</h3><p class="small">—</p></div>
+   <div class="card"><h3>진행 중</h3>
+   <table style="margin-top:12px"><tr><th>키워드</th><th>주제</th><th>참여</th><th>마감</th></tr>
+   <tr><td colspan="4" class="small">—</td></tr></table></div>`},
  influencerRank:{premium:'인플루언서 순위 분석은 Premium 이용권에서 쓸 수 있습니다.',body:`<div class="card"><div class="row"><input type="text" placeholder="블로그 ID 또는 주소를 입력해주세요"></div>
    <table style="margin-top:16px"><tr><th>순위</th><th>블로그</th><th>주제</th><th>지수</th></tr>
    <tr><td colspan="4" class="small">조회 결과가 없습니다.</td></tr></table></div>`},
@@ -964,6 +968,7 @@ const STUB_SCREENS={
  homeAnalysis:{premium:'홈판 분석은 Premium 이용권에서 쓸 수 있습니다.',body:`<div class="card"><div class="row"><input type="text" placeholder="키워드를 입력해주세요"></div></div>`},
  openChat:{body:`<div class="card"><p class="small">오픈채팅방에서 다른 블로거들과 정보를 나눠보세요.</p></div>`},
  guide:{body:`<div class="card"><p class="small">이용 가이드</p></div>`},
+ autoLab:{body:`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px">${['서이추','품앗이','키워드 분석','포스팅 통합 분석','블루오션 키워드','AI 제목 추천','AI 원고 재작성','숏폼 제작'].map(t=>`<div class="card" style="margin:0"><h3>${t}</h3><p class="small">—</p><button class="ghost" style="margin-top:10px">사용법 보기</button></div>`).join('')}</div>`},
  extension:{body:`<div class="card"><h3>확장앱 연결</h3>
    <p class="small">늑대플 확장과 연동하면 에디터 안에서 분석 기능을 바로 쓸 수 있습니다.</p>
    <div class="row" style="margin-top:12px"><button class="btn">자동 연동</button><button class="ghost">수동 연결 및 디바이스 관리</button></div>
@@ -1819,7 +1824,7 @@ PAGES.blog=function(){
        <div style="background:#f8f8f8;display:flex;align-items:center;padding:18px"><svg viewBox="0 0 120 90" style="width:120px;height:90px;flex:0 0 auto"><rect x="8" y="14" width="72" height="56" rx="8" fill="#fde8ee"/><circle cx="92" cy="30" r="16" fill="#f3c5cf"/><path d="M20 58c10-14 20-20 30-20s18 8 26 20" fill="none" stroke="#df8aa6" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="30" r="6" fill="#df8aa6"/></svg></div>
      </div>
      <div style="display:flex;align-items:center;gap:10px;padding:14px 22px 18px">
-       <a href="#" id="promoBtn" onclick="return false" style="font-size:13px;font-weight:600">자세히 보기 &gt;</a><span class="small" id="promoCnt" style="margin-left:auto">1/6</span>
+       <a href="#" id="promoBtn" onclick="return false" style="font-size:13px;font-weight:600">사용법 보기 &gt;</a><span class="small" id="promoCnt" style="margin-left:auto">1/6</span>
        <button class="x" style="border:0;background:none;cursor:pointer;color:var(--muted);font-size:14px" onclick="document.getElementById('promoCard').remove()">✕</button>
      </div>
    </div><div style="position:absolute;right:0;top:14px;bottom:14px;width:10px;background:#f8f8f8;border:1px solid var(--line);border-radius:8px"></div><button class="promoarrow" style="left:-14px" aria-label="이전" onclick="window._promoNav&&window._promoNav(-1)">‹</button><button class="promoarrow" style="right:2px" aria-label="다음" onclick="window._promoNav&&window._promoNav(1)">›</button></div><div style="display:flex;justify-content:flex-end;margin:8px 0 12px"><a href="#" onclick="go('autoLab');return false" style="font-size:13px;font-weight:600">실험실 전체 보기 →</a></div>
@@ -1841,7 +1846,7 @@ PAGES.blog=function(){
      <div style="text-align:left;margin-top:14px"><a href="#" onclick="return false" style="font-size:13px;font-weight:800;color:var(--accent)">결과 읽는 법 →</a></div>
    </div>
    <div id="blogOut"></div>`;
-  const slides=[['내 사진과 말투로<br>완성하는 AI 글쓰기','올린 사진과 준비한 정보로 에디터에 바로 씁니다.','자세히 보기 >','봄결랩 · AI 글 생성'],['품앗이 현황','이웃 품앗이 참여 현황을 한눈에 확인합니다.','자세히 보기 >','봄결랩 · 품앗이'],['키워드 분석','검색량과 발행량을 한 번에 확인합니다.','자세히 보기 >','봄결랩 · 키워드 분석'],['포스팅 통합 분석','제목·본문·이미지를 진단합니다.','자세히 보기 >','봄결랩 · 포스팅 분석'],['블루오션 키워드','검색량 대비 문서가 적은 키워드를 찾습니다.','자세히 보기 >','봄결랩 · 블루오션'],['숏폼 제작','짧은 영상 콘텐츠 제작을 도와드립니다.','자세히 보기 >','봄결랩 · 숏폼']];
+  const slides=[['내 사진과 말투로<br>완성하는 AI 글쓰기','올린 사진과 준비한 정보로 에디터에 바로 씁니다.','사용법 보기 >','봄결랩 · AI 글 생성'],['품앗이 현황','이웃 품앗이 참여 현황을 한눈에 확인합니다.','사용법 보기 >','봄결랩 · 품앗이'],['키워드 분석','검색량과 발행량을 한 번에 확인합니다.','사용법 보기 >','봄결랩 · 키워드 분석'],['포스팅 통합 분석','제목·본문·이미지를 진단합니다.','사용법 보기 >','봄결랩 · 포스팅 분석'],['블루오션 키워드','검색량 대비 문서가 적은 키워드를 찾습니다.','사용법 보기 >','봄결랩 · 블루오션'],['숏폼 제작','짧은 영상 콘텐츠 제작을 도와드립니다.','사용법 보기 >','봄결랩 · 숏폼']];
   let pi=0;
   window._promoNav=function(d){pi=(pi+d+slides.length)%slides.length;const t=document.getElementById('promoTitle');if(!t)return;t.innerHTML=slides[pi][0];document.getElementById('promoDesc').textContent=slides[pi][1];document.getElementById('promoCnt').textContent=(pi+1)+'/6';document.getElementById('promoBtn').textContent=slides[pi][2];document.getElementById('promoKicker').textContent=slides[pi][3]||'봄결랩 · AI 글 생성'};
   window._promoTimer=setInterval(()=>{pi=(pi+1)%slides.length;const t=document.getElementById('promoTitle');if(!t){clearInterval(window._promoTimer);return}t.innerHTML=slides[pi][0];document.getElementById('promoDesc').textContent=slides[pi][1];document.getElementById('promoCnt').textContent=(pi+1)+'/6';document.getElementById('promoBtn').textContent=slides[pi][2];document.getElementById('promoKicker').textContent=slides[pi][3]||'봄결랩 · AI 글 생성'},3000);
