@@ -8219,5 +8219,416 @@ else fix77(main.dataset.page||'blog');
 })();
 </script>
 
+
+<!-- 78차 수정 레이어 -->
+<style>
+/* 78차: 상단내비 분리·통계로직가이드월간챌린지확장앱 복원·잠금 원문·이용권 카드 */
+body.wide78 .sidebar{display:none!important}
+body.wide78 .topbar{display:none!important}
+body.wide78 .main{max-width:min(1080px,calc(100% - 48px));margin:0 auto;padding:20px 0 64px}
+.topnav78{display:flex;gap:18px;align-items:center;background:#191919;color:#fff;padding:14px 20px;margin:0 0 20px;flex-wrap:wrap;border-radius:10px}
+.topnav78 a{color:#fff;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none}
+.topnav78 a.on{color:var(--pink)}
+.topnav78 .beta78{font-size:10px;background:var(--pink);color:#7a2b3d;border-radius:99px;padding:1px 7px;margin-left:4px;vertical-align:2px}
+.grid78{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid78-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid78-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid78 .card,.grid78-3 .card,.grid78-4 .card{margin:0}
+.row78{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row78 input[type=text]{flex:1;min-width:160px}
+.utabs78{display:flex;gap:20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.utabs78 button{border:0;background:none;padding:8px 2px;font-size:14px;cursor:pointer;color:var(--muted);font-family:inherit}
+.utabs78 button.on{color:var(--ink);font-weight:700;border-bottom:2px solid var(--ink)}
+.tabs78{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.tabs78 button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.tabs78 button.on{background:var(--pink);border-color:var(--pink);font-weight:700}
+.footer78{margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.footer78 .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.footer78 h4{margin:0 0 8px;font-size:13px}
+.footer78 p{margin:4px 0;font-size:12.5px;color:var(--secondary)}
+.footer78 a{cursor:pointer;color:var(--secondary)}
+.hero78{background:#191919;color:#fff;border-radius:14px;padding:28px 24px;margin-bottom:18px}
+.hero78 h2{margin:4px 0 8px;color:#fff}
+.hero78 p{color:#ddd}
+.thumb78{width:72px;height:54px;flex:0 0 72px;border-radius:8px;background:#f3f3f3;border:1px solid var(--line)}
+main[data-page="highValue"] .chip,main[data-page="highValue"] .seg button{width:auto!important;flex:0 0 auto!important}
+main[data-page="linkAnalysis"] .card{grid-column:1/-1;width:100%}
+@media(max-width:820px){.grid78,.grid78-3,.grid78-4,.footer78 .cols{grid-template-columns:1fr}body.wide78 .main{max-width:calc(100% - 28px)}}
+</style>
+<script>
+(function(){
+const RENDER78=['payment','community','blogStats','blogLogic','guide','allFeatures','extension','mateMonthly','challenge'];
+const WIDE78=['community','blogStats','blogLogic','guide','allFeatures'];
+let cur78='';
+function topnav78(on){
+ const items=[['분석 시작하기↗','blog'],['블라이 미션','mission','Beta'],['커뮤니티 게시판','community'],
+ ['블로그 통계','blogStats'],['블로그 로직','blogLogic'],['이용 가이드','guide'],['요금제','home']];
+ return '<nav class="topnav78">'+items.map(i=>'<a class="'+(i[1]===on?'on':'')
+  +'" onclick="go(\''+i[1]+'\')">'+i[0]+(i[2]?'<span class="beta78">'+i[2]+'</span>':'')+'</a>').join('')+'</nav>';}
+function tbl78(heads){return '<div style="overflow-x:auto"><table><thead><tr>'
+ +heads.map(h=>'<th>'+h+'</th>').join('')
+ +'</tr></thead><tbody></tbody></table></div>';}
+function footer78(){
+ const cols=[['서비스',['블로그 분석','키워드 분석','포스팅 분석','이용 가이드']],
+ ['자료',['블로그 통계','블로그 로직','전체 기능']],
+ ['커뮤니티',['커뮤니티 게시판','블라이 미션','오픈채팅방']],
+ ['약관 및 정책',['이용약관','개인정보처리방침','사업자정보 확인']]];
+ return '<footer class="footer78"><div class="cols">'
+ +cols.map(c=>'<div><h4>'+c[0]+'</h4>'+c[1].map(l=>'<p><a onclick="return false">'+l+'</a></p>').join('')+'</div>').join('')
+ +'</div><p style="margin-top:16px">사업자 정보 —</p><p>—</p></footer>';}
+function card78(t,body){return '<div class="card"><h3 style="margin-top:0">'+t+'</h3>'
+ +(body||'<p class="small">—</p>')+'</div>';}
+function tabs78(list){return '<div class="tabs78">'+list.map((t,i)=>
+ '<button class="'+(i===0?'on':'')+'" onclick="this.parentElement.querySelectorAll(\'button\').forEach(b=>b.classList.remove(\'on\'));this.classList.add(\'on\')">'+t+'</button>').join('')+'</div>';}
+
+function render78(id){
+ const title=document.getElementById('topTitle');
+ const M='data-p78="1"';
+ document.body.classList.remove('wide76','wide77');
+ document.body.classList.toggle('wide78',WIDE78.includes(id));
+ if(id==='payment'){
+  if(title)title.textContent='이용권 관리';
+  main.innerHTML='<div '+M+'></div>'
+  +'<h3 style="margin:0 0 10px">이용권 정보</h3>'
+  +'<div class="card"><p style="margin:0 0 6px"><span class="badge beta" style="margin-left:0">구독 중</span></p>'
+  +'<p style="margin:0 0 4px;font-weight:700">Basic 월간 구독</p>'
+  +'<p class="small" style="margin:0">구독기간 —</p>'
+  +'<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">'
+  +'<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">'
+  +'<div><h4 style="margin:0 0 8px">자동 결제</h4>'
+  +'<p class="small" style="margin:0 0 4px">결제 예정일 —</p>'
+  +'<p class="small" style="margin:0">예상 결제 금액 —</p></div>'
+  +'<a href="#" onclick="return false" style="font-size:13px;font-weight:600">결제 수단 변경 &gt;</a></div>'
+  +'<h4 style="margin:20px 0 10px">결제 내역</h4>'
+  +tbl78(['결제일','이용권','결제금액','결제수단','상태','영수증','세금계산서','환불','비고'])
+  +'<p class="small">영수증은 결제일로부터 7일 이내에 발급할 수 있습니다. 세금계산서는 결제일로부터 3일 이내에 신청할 수 있으며, 발급까지 최대 2일이 소요됩니다.</p></div>'
+  +footer78();}
+ else if(id==='community'){
+  if(title)title.textContent='커뮤니티 게시판';
+  const rows=[1,2,3].map(()=>'<div style="display:flex;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)">'
+   +'<div class="thumb78" aria-hidden="true"></div>'
+   +'<div style="flex:1;min-width:0"><p style="margin:0 0 4px"><span class="badge beta" style="margin-left:0">필독</span> <b>—</b> <span class="small">[—]</span></p>'
+   +'<p class="small" style="margin:0">— · 조회 —</p></div></div>').join('');
+  main.innerHTML=topnav78('community')+'<div '+M+'></div>'
+  +'<div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">'
+  +'<div style="flex:1;min-width:260px"><h2 style="margin:0 0 6px">네이버 블로거 커뮤니티</h2>'
+  +'<p class="small" style="margin:0">블로그를 운영하며 겪는 문제를 서로 묻고 답하는 공간입니다.</p></div>'
+  +'<div class="card" style="margin:0;min-width:220px"><h3 style="margin-top:0">내 활동 정보</h3>'
+  +'<p class="small">봄동이 · 개미</p><p class="small">활동 0점 · 인기 0</p>'
+  +'<p style="margin:0"><a href="#" onclick="return false" style="font-size:13px;font-weight:600">내 정보 수정</a></p></div></div>'
+  +'<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px">'
+  +'<div class="utabs78" style="flex:1">'
+  +['전체','인기글','질문','정보','후기','자유','공지'].map((t,i)=>'<button class="'+(i===0?'on':'')
+   +'" onclick="this.parentElement.querySelectorAll(\'button\').forEach(b=>b.classList.remove(\'on\'));this.classList.add(\'on\')">'+t+'</button>').join('')
+  +'</div><button class="btn" style="width:auto;height:40px;padding:0 16px" onclick="return false">새 글 작성</button></div>'
+  +'<div class="row78" style="justify-content:flex-end;margin:12px 0">'
+  +'<select style="height:40px"><option>최신순</option><option>댓글순</option><option>조회순</option><option>추천순</option></select>'
+  +'<input type="text" placeholder="제목·내용·작성자 검색" style="height:40px;max-width:320px;flex:0 1 320px">'
+  +'<button class="btn" style="width:auto;height:40px;padding:0 16px" onclick="return false">검색</button></div>'
+  +'<div>'+rows+'</div>'
+  +'<p><a href="#" onclick="return false" style="font-size:13px;font-weight:600">지난 글 모아보기 ▾</a></p>';}
+ else if(id==='blogStats'){
+  if(title)title.textContent='블로그 통계';
+  const detail=[['블로그 지수 등급 분포','준최2부터 신최적까지 등급별 블로그 수'],
+   ['블로그 지수 등급표','등급별 블라이 랭킹·방문자·이웃 중앙값'],
+   ['키워드 챌린지 통계','참여 키워드와 인플루언서 수 변화'],
+   ['인플루언서 등급 분포','인플루언서 등급별 인원과 챌린지 참여'],
+   ['홈판 노출 통계','홈판에 걸린 글의 주제·조회수 분포'],
+   ['AI 메이트 통계','메이트 주제별 선정·유지율'],
+   ['블로그 생태계','신규 블로그와 활동 블로그 수 추이'],
+   ['통합검색 노출','검색 영역별 블로그 노출 비중'],
+   ['누락 현황','누락 글 비율과 등급별 누락률']];
+  main.innerHTML=topnav78('blogStats')+'<div '+M+'></div>'
+  +'<h2 style="margin:0 0 16px">블로그 통계</h2>'
+  +'<h3 style="margin:0 0 4px">상세 통계</h3><p class="small" style="margin:0 0 12px">9개 화면 · 눌러서 자세히 보기</p>'
+  +'<div class="grid78-3">'+detail.map(d=>'<div class="card"><h3 style="margin-top:0">'+d[0]+'</h3>'
+   +'<p class="small">'+d[1]+'</p><p class="small">—</p></div>').join('')+'</div>'
+  +'<h3 style="margin:24px 0 4px">랭킹 보드</h3>'
+  +'<p class="small" style="margin:0">데이터 기준: 12월 4주차(12.14~12.20) · 집계 중</p>'
+  +tabs78(['통합검색','홈판','메이트'])
+  +'<div class="grid78-3">'+['통합검색 TOP 10','홈판 TOP 10','메이트 TOP 10'].map(t=>
+   '<div class="card"><h3 style="margin-top:0">'+t+'</h3><p class="small">—</p>'
+   +'<p style="margin:8px 0 0"><a href="#" onclick="return false" style="font-size:13px;font-weight:600">자세히 →</a></p></div>').join('')+'</div>'
+  +'<h3 style="margin:24px 0 12px">블로그 주요 현황</h3>'
+  +'<div class="grid78-3">'+['활동 블로그','통합검색 노출','누락 글'].map(t=>
+   '<div class="card"><h3 style="margin-top:0">'+t+'</h3><p class="small">—</p><p class="small">—</p></div>').join('')+'</div>'
+  +'<div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px">'
+  +'<h3 style="margin:0">블로그 지수 등급 분포</h3>'
+  +'<a href="#" onclick="return false" style="font-size:13px;font-weight:600">자세히 보기 →</a></div>'
+  +'<p class="small">준최2부터 신최적까지, 등급별 블로그 수입니다. 등급이 높을수록 블로그 수가 급격히 줄어듭니다.</p>'
+  +'<p class="small">—</p></div>';}
+ else if(id==='blogLogic'){
+  if(title)title.textContent='블로그 로직';
+  const cards=['블로그 지수 현황','블로그 누락 현황','저품질 블로그 현황','블로그 랭킹 현황','키워드 현황',
+   '인플루언서 현황','홈판 현황','AI 메이트 현황','방플·이웃 현황','네이버 블로그 새소식','블로그 수익화 현황'];
+  const cats=['지수·등급','누락·저품질','순위·노출','키워드','인플루언서','홈판','메이트','운영·수익화'];
+  main.innerHTML=topnav78('blogLogic')+'<div '+M+'></div>'
+  +'<p class="small" style="margin:0 0 4px;font-weight:700">블로그 로직</p>'
+  +'<h2 style="margin:0 0 8px">네이버 블로그 로직, 지금 어떻게 돌아가고 있나요</h2>'
+  +'<p class="small" style="font-size:13.5px">블라이가 매일 수집하는 블로그·검색 데이터로 지수, 누락, 인플루언서, 순위, 키워드의 현재 현황을 정리합니다.</p>'
+  +'<p class="small" style="font-size:13.5px">각 항목을 누르면 해당 주제의 상세 현황과 블라이 관측 자료로 이동합니다.</p>'
+  +'<div class="grid78-3" style="margin-top:16px">'+cards.map(t=>
+   '<div class="card"><h3 style="margin-top:0">'+t+'</h3><p class="small">—</p></div>').join('')+'</div>'
+  +'<h3 style="margin:24px 0 4px">블로그 정보글</h3>'
+  +'<p class="small" style="margin:0 0 12px">카테고리별로 정리한 블로그 운영 정보글입니다.</p>'
+  +'<p>'+cats.map(c=>'<a href="#" onclick="return false" style="font-size:13px;font-weight:600;margin-right:16px">'+c+'</a>').join('')+'</p>'
+  +'<div class="card" style="margin-top:16px"><h3 style="margin-top:0">내 블로그 현황, 무료로 분석해 보세요</h3>'
+  +'<p style="margin:10px 0 0"><button class="btn" style="width:auto;height:42px;padding:0 16px" onclick="go(\'blog\')">블라이에서 블로그 분석하기</button></p></div>';}
+ else if(id==='guide'||id==='allFeatures'){
+  if(title)title.textContent='이용 가이드';
+  const feats=['블로그 분석','순위 분석','포스팅 분석','키워드 분석','AI 메이트','인플루언서','AI 서비스','확장기능'];
+  main.innerHTML=topnav78('guide')+'<div '+M+'></div>'
+  +'<div class="hero78"><p style="margin:0">블라이 기능을 분야별로 정리했습니다</p>'
+  +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">'
+  +'<h2>블라이 이용 가이드</h2>'
+  +'<button class="ghost" style="height:38px;padding:0 14px" onclick="return false">링크 복사</button></div></div>'
+  +'<input type="text" placeholder="단어나 기능 이름으로 찾기" style="height:44px;width:100%">'
+  +'<p style="margin:14px 0 6px"><span class="small" style="font-weight:700">자주 찾는 단어:</span> '
+  +['누락','신최적','포화도','블라이 랭킹','키챌'].map(s=>'<span class="word76">'+s+'</span>').join('')+'</p>'
+  +'<div class="card" id="map"><h3 style="margin-top:0">기능 지도</h3>'
+  +'<p class="small">분석과 조회는 주로 블라이 웹에서, 글쓰기·편집·이웃 관리는 주로 크롬 확장 늑대플에서 합니다.</p>'
+  +'<div class="grid78"><div><h4 style="margin:8px 0">블라이 웹 기능 27개</h4>'
+  +feats.map(s=>'<p class="small" style="margin:6px 0">'+s+' —</p>').join('')+'</div>'
+  +'<div><h4 style="margin:8px 0">늑대플 기능 25개</h4>'
+  +'<p class="small">PC 크롬·엣지·웨일, 설치 무료</p><p class="small">—</p></div></div></div>'
+  +feats.map((s,i)=>'<div class="card"><p class="small" style="margin:0;font-weight:700">Feature'+(i+1)+'</p>'
+   +'<h3 style="margin:4px 0 8px">'+s+'</h3><p class="small">—</p></div>').join('')
+  +card78('자주 막히는 상황')+card78('함께 보면 좋은 안내')+footer78();
+  if(id==='allFeatures'){const mp=document.getElementById('map');if(mp)mp.scrollIntoView();}}
+ else if(id==='extension'){
+  if(title)title.textContent='확장앱 연결';
+  main.innerHTML='<div '+M+'></div>'
+  +'<h3 style="margin:0 0 8px">크롬 확장앱 연결</h3>'
+  +'<p class="small" style="font-size:13.5px">늑대플은 네이버 블로그 글쓰기 화면과 검색 결과 화면에서 바로 쓰는 크롬 확장 프로그램입니다.</p>'
+  +'<p><button class="btn" style="width:auto;height:44px;padding:0 18px" onclick="return false">늑대플 설치</button></p>'
+  +'<div class="card"><h3 style="margin-top:0">연결 상태</h3><p class="small">—</p></div>'
+  +'<div class="card"><h3 style="margin-top:0">연결 코드 발급</h3><p class="small">—</p>'
+  +'<p style="margin:8px 0 0"><button class="ghost" style="height:40px;padding:0 14px" onclick="return false">연결 코드 발급</button></p></div>';}
+ else if(id==='mateMonthly'){
+  if(title)title.textContent='메이트 월간 변동';
+  main.innerHTML='<div '+M+'></div>'
+  +'<p class="small" style="margin-top:0;font-size:13.5px">네이버가 매월 주제별로 선정하는 메이트 명단의 신규 진입·탈락·유지 현황을 봅니다.</p>'
+  +'<p class="small">2026년 12월 명단 기준 · 동기화 매월 2일</p>'
+  +'<div class="grid78-3">'
+  +'<div class="card"><h3 style="margin-top:0">선정 인원</h3><p class="small">—</p></div>'
+  +'<div class="card"><h3 style="margin-top:0">신규 진입</h3><p class="small">—</p></div>'
+  +'<div class="card"><h3 style="margin-top:0">탈락</h3><p class="small">—</p></div></div>'
+  +'<div class="grid78" style="margin-top:16px">'
+  +'<div class="card"><h3 style="margin-top:0">월별 선정 인원</h3><p class="small">—</p></div>'
+  +'<div class="card"><h3 style="margin-top:0">주제별 신규·탈락</h3><p class="small">—</p></div></div>'
+  +'<div class="card" style="margin-top:16px"><h3 style="margin-top:0">블로그 선정 이력</h3>'
+  +'<div class="row78"><input type="text" placeholder="예: mj_hudadak" style="height:44px">'
+  +'<button class="btn" style="width:auto;height:44px;padding:0 16px;flex:0 0 auto" onclick="return false">이력 보기</button></div></div>'
+  +'<div class="card"><h3 style="margin-top:0">명단 상세</h3>'
+  +tabs78(['신규 진입','탈락','오래 유지'])
+  +tbl78(['블로그','주제','총 횟수','월별 이력','전체 인용수','이웃','블라이 랭킹'])+'</div>';}
+ else if(id==='challenge'){
+  if(title)title.textContent='키워드 챌린지';
+  main.innerHTML='<div '+M+'></div>'
+  +'<p class="small" style="margin-top:0;font-size:13.5px">네이버 인플루언서 키워드 챌린지 데이터를 분석합니다.</p>'
+  +tabs78(['여행','—','—'])
+  +'<div class="row78" style="margin:12px 0;flex-wrap:nowrap">'
+  +'<input type="text" placeholder="챌린지 키워드 검색" style="height:44px">'
+  +'<button class="btn" style="width:auto;height:44px;padding:0 16px;flex:0 0 auto">검색</button></div>'
+  +'<div class="card"><h3 style="margin-top:0">블루오션 키챌 TOP3</h3>'
+  +[1,2,3].map(()=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)"><span>—</span><span class="small">—</span></div>').join('')
+  +'<p class="small">최신 회차 —</p></div>'
+  +'<div class="card"><h3 style="margin-top:0">‘여행’ 주제 키워드 목록 (—건)</h3>'
+  +tbl78(['키워드','검색량','PC','Mobile','참여수'])+'</div>'
+  +'<p class="small">—</p>'
+  +'<div class="grid78-4">'+[1,2,3,4].map(()=>'<div class="card"><p class="small" style="margin:0">—</p></div>').join('')+'</div>';}
+ else return false;
+ cur78=id;
+ main.dataset.page=id+'_78';
+ return true;
+}
+
+/* 잠금 11개 원본 문구 (78차 대조) */
+const LOCK78={
+'블라이 랭킹':['통합검색 노출 실적으로 매긴 회차별 블로그 순위에서 내 위치를 확인합니다.',
+ ['회차별 전체 순위','주제별 순위','내 블로그 위치'],'가이드 보기'],
+'블로그 일괄 조회':['여러 블로그의 지수와 노출을 한 번에 조회합니다.',
+ ['여러 블로그 동시 조회','지수·노출 비교','엑셀 다운로드'],'취소'],
+'키워드 인사이트':['키워드를 발굴하고, 고른 것들을 한 표에서 비교합니다.',
+ ['추천 키워드 발굴','비교 표','엑셀 내보내기'],'가이드 보기'],
+'경쟁 포스팅 분석':['상위에 노출된 글들이 공통으로 쓴 단어를 뽑아 내 글과 비교합니다.',
+ ['공통 단어 추출','내 글과 비교','부족한 키워드'],'가이드 보기'],
+'자동완성 색인 분석':['자동완성 검색어를 기준으로 제목과 본문의 구조를 점검합니다.',
+ ['자동완성 색인','제목 구조 점검','본문 구조 점검'],'가이드 보기'],
+'순위 일괄 분석':['키워드를 30개까지 넣어 내 글의 노출 순위와 AI 브리핑 출처 여부를 한 번에 조회하고, 지난 분석과 비교합니다.',
+ ['키워드 30개 일괄 조회','AI 브리핑 출처 여부','지난 분석과 비교'],'가이드 보기'],
+'순위 모니터링':['지켜볼 키워드의 영역별 순위 변화를 기간별 궤적으로 봅니다.',
+ ['영역별 순위 변화','기간별 궤적','핀고정'],'가이드 보기'],
+'통합검색 노출 분석':['내 블로그·사이트·업체가 PC 통합검색의 어느 영역에 나오는지 확인합니다.',
+ ['노출 영역 확인','AI 브리핑','플레이스'],'가이드 보기'],
+'인플루언서 순위 분석':['특정 인플루언서의 챌린지 참여 현황과 순위를 분석합니다.',
+ ['챌린지 참여 현황','순위','노출 강도'],'가이드 보기'],
+'키워드 챌린지 색인 분석':['이미 쓴 글에서 챌린지에 참여할 수 있는 키워드를 찾아냅니다.',
+ ['색인 추출','참여 가능 키워드','챌린지 연결'],'취소'],
+'홈판 분석':['홈판에 노출된 글과 제목 패턴을 분석합니다.',
+ ['홈판 노출 글','제목 패턴','주제별 동향'],'취소']};
+window.showPremium=function(name){
+ document.querySelectorAll('.pop69,.pop68').forEach(p=>p.remove());
+ const pm=document.getElementById('pmenu');if(pm)pm.classList.remove('open');
+ const d=LOCK78[name]||['—',['—','—','—'],'가이드 보기'];
+ const last=name.charCodeAt(name.length-1);
+ const particle=(last>=0xAC00&&last<=0xD7A3&&(last-0xAC00)%28!==0)?'은':'는';
+ const left=d[2]==='취소'
+  ?'<button style="flex:1;height:46px;border:0;border-radius:8px;background:#eee;color:var(--ink);font-weight:600;cursor:pointer" onclick="closeModal54()">취소</button>'
+  :'<button style="flex:1;height:46px;border:0;border-radius:8px;background:#eee;color:var(--ink);font-weight:600;cursor:pointer" onclick="closeModal54();go(\'guide\')">가이드 보기</button>';
+ modal54('<div style="position:relative;width:440px;max-width:92vw">'
+ +'<button aria-label="닫기" style="position:absolute;right:0;top:0;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--secondary)" onclick="closeModal54()">×</button>'
+ +'<h3 style="margin:0 28px 6px 0;font-size:19px;line-height:1.45">이용권 업그레이드</h3>'
+ +'<p class="small" style="font-size:14px;line-height:1.6">'+esc(name)+particle+' Premium 이용권에서 쓸 수 있습니다.</p>'
+ +'<p class="small" style="font-size:14px;line-height:1.6">'+esc(d[0])+'</p>'
+ +'<ul style="list-style:none;padding:0;margin:10px 0">'+d[1].map(b=>'<li style="font-size:14px;line-height:1.7">· '+esc(b)+'</li>').join('')+'</ul>'
+ +'<div style="display:flex;gap:8px;margin-top:18px">'+left
+ +'<button class="btn" style="width:auto;flex:1;height:46px" onclick="closeModal54();go(\'home\')">이용권 보기</button></div></div>');
+};
+
+function txt78(root,from,to){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){if(n.nodeValue.includes(from))n.nodeValue=n.nodeValue.split(from).join(to);}}
+function leaf78(s){main.querySelectorAll('p,div,span,li,a,button').forEach(el=>{
+ if(el.children.length===0&&el.textContent.trim()===s)el.remove();});}
+function dashRows78(){main.querySelectorAll('tr').forEach(tr=>{
+ const tds=tr.querySelectorAll('td');
+ if(tds.length===1&&tds[0].textContent.trim()==='—')tr.remove();});}
+
+function fix78(id){
+ const pm=document.getElementById('pmenu');
+ if(pm){txt78(pm,'BASIC','Basic');txt78(pm,'구독 기간','구독기간');
+  pm.querySelectorAll('p,div,span').forEach(el=>{
+   if(el.children.length===0&&el.textContent.trim()==='Basic')el.textContent='Basic 월 구독 중 >';
+   if(el.children.length===0&&el.textContent.trim()==='월 구독 중 >')el.remove();});}
+ if(RENDER78.includes(id)){
+  if(main.dataset.page!==id+'_78'||!main.querySelector('[data-p78]'))render78(id);
+  else document.body.classList.toggle('wide78',WIDE78.includes(id));
+  return;}
+ document.body.classList.remove('wide78');
+ try{
+ /* 원본에 없는 ⓘ 제거 (블로그 분석 제외) */
+ if(id!=='blog')main.querySelectorAll('h2,h3').forEach(h=>{
+  if(h.textContent.includes('ⓘ'))h.textContent=h.textContent.replace(/\s*ⓘ\s*/g,'');});
+ if(id==='blog'){
+  txt78(main,'실험실 전체 보기 →','실험실 전체 보기 >');
+  txt78(main,'30개·1페이지','30개 · 1페이지');
+  ['커뮤니티 게시판 게시판','블로그 통계 통계','블로그 로직 로직','이용 가이드 가이드'].forEach(s=>{
+   txt78(main,s,s.split(' ').slice(0,-1).join(' '));});
+  ['게시판으로 이동','통계 보기','로직 보기','가이드 보기','오늘 하루 안 보기'].forEach(leaf78);
+ }
+ if(id==='exposure'){
+  main.querySelectorAll('input').forEach(i=>{
+   if(i.placeholder&&i.placeholder.includes('키워드 검색'))i.remove();});
+  main.querySelectorAll('a,button,span').forEach(el=>{
+   if(el.children.length===0&&el.textContent.trim()==='모두 보기')el.style.float='right';});
+  main.querySelectorAll('.card').forEach(c=>{
+   if(c.textContent.includes('대표 성과')||c.textContent.includes('다시 써볼 글')){
+    c.querySelectorAll('div').forEach(d=>{
+     if(getComputedStyle(d).display==='grid')d.style.gridTemplateColumns='1fr';});}});
+  if(!main.textContent.includes('12/14 통합검색 블로그 자리 축소')){
+   const first=main.querySelector('.card');
+   if(first)first.insertAdjacentHTML('beforeend',
+    '<p class="small">12/14 통합검색 블로그 자리 축소</p>');}
+ }
+ if(id==='linkAnalysis'){
+  txt78(main,'가+','형태소');
+  main.querySelectorAll('.card').forEach(c=>{c.style.width='100%';c.style.gridColumn='1/-1';});
+ }
+ if(id==='blueOcean'){
+  dashRows78();
+  if(!main.textContent.includes('수집 회차 기준')){
+   const first=main.querySelector('.card');
+   if(first)first.insertAdjacentHTML('afterbegin',
+    '<p class="small" style="text-align:right;margin:0 0 8px">블라이 랭킹 — 수집 회차 기준</p>');}
+  let seen=false;
+  main.querySelectorAll('p,div,span').forEach(el=>{
+   if(el.children.length===0&&el.textContent.trim().startsWith('내 블로그 위치')){
+    if(seen)el.remove();else seen=true;}});
+ }
+ if(id==='searchArea'){
+  dashRows78();
+  txt78(main,'새 키워드n개','새 키워드 —개');
+  main.querySelectorAll('p,div,span').forEach(el=>{
+   if(el.children.length===0&&/^‹\s*1 2 3 10\s*›$/.test(el.textContent.trim()))el.remove();});
+ }
+ if(id==='highValue'){
+  dashRows78();
+  let empties=0;
+  main.querySelectorAll('p,div,span').forEach(el=>{
+   if(el.children.length===0&&/^‹\s*1 2 3 10\s*›$/.test(el.textContent.trim()))el.remove();
+   if(el.children.length===0&&el.textContent.includes('다른 주제·등급을 보세요.')){
+    empties++;if(empties>1)el.remove();}});
+  main.querySelectorAll('div').forEach(d=>{
+   if(d.children.length===0&&d.textContent.trim()==='—'&&d.className.includes('box'))d.remove();});
+ }
+ if(id==='post'){
+  txt78(main,'총0개','총 0개');txt78(main,'형태소0','형태소 0');
+  const cards=[...main.querySelectorAll('.card')];
+  const tb=cards.find(c=>c.textContent.includes('제목/본문'));
+  const diag=cards.find(c=>c.textContent.includes('진단 결과')&&c!==tb);
+  if(tb&&diag&&diag.compareDocumentPosition(tb)&Node.DOCUMENT_POSITION_PRECEDING)
+   diag.after(tb);
+ }
+ if(id==='mate'){
+  ['블로그 개설','비교할 전월 명단이 없습니다','주제 전체·정렬'].forEach(s=>{
+   main.querySelectorAll('p,div,span').forEach(el=>{
+    if(el.children.length===0&&el.textContent.trim()===s)el.remove();});});
+  txt78(main,'달 인용수 중앙값','인용수 중앙값');
+ }
+ if(id==='homeTitle'){
+  txt78(main,'최근1일','최근 1일');txt78(main,'최대2개','최대 2개');
+ }
+ if(id==='rewriter'){
+  const bullets=['재작성 방식을 골라 원고를 다시 씁니다.',
+   '말투와 결과 서식까지 지정할 수 있습니다.',
+   '원고는 최대 5,000자까지 입력할 수 있습니다.'];
+  if(!main.textContent.includes(bullets[0])){
+   const first=main.querySelector('.card');
+   if(first)first.insertAdjacentHTML('afterbegin',
+    '<ul style="list-style:none;padding:0;margin:0 0 12px">'
+    +bullets.map(b=>'<li class="small" style="font-size:13px">· '+b+'</li>').join('')+'</ul>'
+    +'<p class="small">재작성 결과는 참고용입니다. 발행 전 사실 관계를 확인하세요.</p>');}
+ }
+ if(id==='autoLab'||id==='productivity'){
+  const desc=id==='autoLab'
+   ?'블로그 이웃·소통 자동화를 모아 둔 실험실입니다.'
+   :'글쓰기와 콘텐츠 제작을 돕는 생산성 도구입니다.';
+  txt78(main,'이웃·소통 자동화 도구를 모아 둔 실험실입니다.',desc);
+  txt78(main,'글쓰기와 콘텐츠 제작을 돕는 도구 모음입니다.',desc);
+  txt78(main,'블로그 운영을 돕는 자동화 도구를 모아 둔 곳입니다. 각 도구는 크롬 확장 늑대플에서 실행됩니다.',desc);
+  if(!main.textContent.includes(desc)){
+   const first=main.querySelector('.card');
+   if(first)first.insertAdjacentHTML('beforebegin','<p class="small" style="font-size:13.5px">'+desc+'</p>');}
+  leaf78('사용법 보기 >');
+ }
+ }catch(e){}
+}
+const _go78=window.go;
+window.go=function(id){
+ if(id==='stats')id='blogStats';
+ if(id==='logic')id='blogLogic';
+ if(RENDER78.includes(id)){
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+  document.querySelectorAll('.pop69,.pop68').forEach(p=>p.remove());
+  const pm=document.getElementById('pmenu');if(pm)pm.classList.remove('open');
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
+  render78(id);window.scrollTo(0,0);
+  return;}
+ cur78='';
+ _go78(id);
+ [50,400,1200,3000,6000,12000].forEach(ms=>setTimeout(()=>{
+  if(main.dataset.page===id)try{fix78(id)}catch(e){}},ms));};
+if(!window._watch78){window._watch78=1;
+ setInterval(()=>{try{
+  const pg=main.dataset.page||'blog';
+  if(cur78&&pg===cur78+'_78')fix78(cur78);
+  else if(!pg.endsWith('_78')&&!pg.endsWith('_77')&&!pg.endsWith('_76'))fix78(pg);
+ }catch(e){}},140);}
+const _h78=(location.hash||'').replace('#','');
+if(RENDER78.includes(_h78))render78(_h78);
+else fix78(main.dataset.page||'blog');
+})();
+</script>
+
 </body>
 </html>
