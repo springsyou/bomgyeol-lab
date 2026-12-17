@@ -13400,5 +13400,127 @@ html,body{overflow-x:clip!important;max-width:100%}
  [100,500].forEach(function(ms){setTimeout(function(){fix98(currentId);},ms);});
 })();
 </script>
+
+<!-- 99차 수정: 모바일 캡처 기반 조밀화 (820px 이하만, 데스크톱 무영향) -->
+<style>
+@media(min-width:821px){.desc99,.go99{display:none!important}}
+@media(max-width:820px){
+ /* 전체 여백 조밀하게 */
+ .main,body.wide77 .main,body.wide78 .main,body.wide86 .main,body.wide87 .main,
+ body.wide88 .main,body.homepage .main{padding:12px 14px calc(72px + env(safe-area-inset-bottom))!important}
+ .main h2{font-size:19px!important;margin:2px 0 6px}
+ .main p{font-size:14px;line-height:1.55}
+ .card,.sc{padding:14px!important;border-radius:14px!important;margin-bottom:10px}
+ .main [class*="grid"]{gap:8px!important}
+ .main input,.main select{padding:8px 12px}
+ .main button{min-height:44px;padding:8px 14px}
+ /* 오픈채팅 노란 바: 높이 축소, 글자 안 잘림 */
+ .pagebanner{padding:6px 12px!important;gap:6px!important;font-size:12.5px!important;
+  flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden}
+ .pagebanner .masked{display:none!important}
+ .pagebanner b{overflow:hidden;text-overflow:ellipsis}
+ .pagebanner .join{margin-left:auto!important;padding:2px 9px!important;font-size:12px;flex:0 0 auto}
+ .pagebanner .x{min-width:28px;min-height:28px;padding:0!important;font-size:13px;flex:0 0 auto}
+ /* 캐러셀 배너: 적당한 높이, 이미지 작게 오른쪽 */
+ #promo94,#promoCard{min-height:0!important;margin-bottom:8px!important;border-radius:14px!important}
+ #promo94 .p94in{flex-direction:row!important;align-items:flex-start!important;
+  padding:14px 34px 42px 16px!important;gap:10px!important}
+ #promo94 .p94img{flex:0 0 68px!important;width:68px!important;height:52px!important;margin-top:2px}
+ #promo94 .p94txt .small{font-size:11.5px!important;margin-bottom:3px!important}
+ #promo94 .p94txt b{font-size:16px!important;line-height:1.35!important}
+ #promo94 .p94txt p{font-size:13px!important;line-height:1.5!important;margin:4px 0 8px!important}
+ #promo94 .p94txt a{font-size:13px!important}
+ #promo94 .p94arrow{min-width:30px!important;min-height:36px!important;font-size:18px!important;padding:0!important}
+ #promo94 .p94cnt{left:16px!important;right:14px!important;bottom:8px!important;
+  justify-content:flex-end!important;gap:8px!important}
+ /* 오늘 하루 안 보기: 배너 안 작은 텍스트 버튼 */
+ #promo94 .p94cnt button.ghost{margin-right:auto!important;height:28px!important;min-height:28px!important;
+  padding:0 2px!important;font-size:12px!important;background:none!important;border:0!important;
+  color:var(--muted,#8a8a8a)!important;width:auto!important}
+ #promo94 .p94cnt span{font-size:12px!important}
+ #promo94 .p94cnt button[aria-label="닫기"]{min-width:28px!important;min-height:28px!important;
+  height:28px!important;padding:0!important;font-size:14px!important}
+ /* 배너 밖으로 빠져나온 오늘 하루 안 보기 박스 제거 */
+ .main>button.ghost.today99out{display:none!important}
+ /* 바로가기 카드: 내용 높이, 가로 배치 */
+ .shortcut,.shortcut94{grid-template-columns:1fr!important;gap:8px!important;margin-bottom:10px!important}
+ .shortcut .sc,.shortcut94 .sc94{height:auto!important;min-height:0!important;
+  padding:12px 14px!important;margin:0!important;display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:12px}
+ .shortcut .sc .ill,.shortcut94 .sc94 .ill{position:static!important;transform:none!important;
+  height:auto!important;margin:0!important;flex:0 0 auto}
+ .shortcut .sc .ill>span{width:40px!important;height:40px!important;border-radius:11px!important}
+ .sc99txt{flex:1 1 auto;min-width:0}
+ .sc99txt b{display:block;font-size:15px;font-weight:700;line-height:1.35}
+ .desc99{display:block;font-size:12.5px;font-weight:400;color:var(--secondary,#777);
+  line-height:1.45;margin-top:2px;white-space:normal}
+ .go99{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--accent,#DF8AA6);white-space:nowrap}
+ /* 실험실 링크·입력 영역 간격 */
+ .plain{margin-top:6px!important;margin-bottom:6px!important}
+ .labelrow{margin-bottom:6px!important}
+ .diag{padding:8px 0!important}
+}
+</style>
+<script>
+(function(){
+ /* 99차: 바로가기 카드에 제목+설명+바로가기 한 벌, 오늘 하루 안 보기 배너 안으로.
+    94차 겹침·흔들림, 96차 변형 고정, 97차 모바일, 98차 정본, 89차 라우팅 유지.
+    interval 재렌더 없음 — DOM 변경 시에만, 수정 중 관찰 중단. */
+ if(window._fix99)return;window._fix99=1;
+ var main=document.getElementById('main');if(!main)return;
+ var DESC={'커뮤니티':'블로거들과 질문·정보를 나눠요','통계':'블로그 생태계를 한눈에 봐요',
+  '로직':'네이버 블로그 로직을 확인해요','커뮤니티 게시판':'블로거들과 질문·정보를 나눠요',
+  '블로그 통계':'블로그 생태계를 한눈에 봐요','블로그 로직':'네이버 블로그 로직을 확인해요'};
+ function fix99(){
+  try{
+   if(window.innerWidth>820)return;
+   /* 배너 밖 오늘 하루 안 보기: 배너 안에 하나 있으면 밖의 것은 제거 */
+   var promo=document.getElementById('promo94');
+   var todays=[].slice.call(main.querySelectorAll('button')).filter(function(b){
+    return b.textContent.trim()==='오늘 하루 안 보기';});
+   todays.forEach(function(b){
+    if(promo&&promo.contains(b))return;
+    if(promo&&promo.querySelector('.p94cnt'))b.remove();
+    else b.classList.add('today99out');
+   });
+   /* 바로가기 카드 재구성 (한 번만) */
+   main.querySelectorAll('.shortcut .sc,.shortcut94 .sc94').forEach(function(sc){
+    if(sc.dataset.done99)return;
+    var name='';
+    sc.childNodes.forEach(function(n){
+     if(n.nodeType===3&&n.textContent.trim())name=n.textContent.trim();});
+    if(!name){var bb=sc.querySelector('b');if(bb)name=bb.textContent.trim();}
+    if(!DESC[name])return;
+    sc.dataset.done99='1';
+    sc.childNodes.forEach(function(n){
+     if(n.nodeType===3&&n.textContent.trim())n.textContent='';});
+    sc.querySelectorAll('b,.scdesc,.sclink,.desc99,.go99,.sc99txt').forEach(function(el){el.remove();});
+    var txt=document.createElement('span');txt.className='sc99txt';
+    txt.innerHTML='<b></b><span class="desc99"></span>';
+    txt.querySelector('b').textContent=name;
+    txt.querySelector('.desc99').textContent=DESC[name];
+    var go=document.createElement('span');go.className='go99';go.textContent='바로가기 >';
+    sc.appendChild(txt);sc.appendChild(go);
+   });
+  }catch(e){}
+ }
+ var queued=false,observer=null;
+ function schedule(){
+  if(queued)return;queued=true;
+  requestAnimationFrame(function(){
+   queued=false;
+   if(observer)observer.disconnect();
+   fix99();
+   if(observer)observer.observe(main,{childList:true,subtree:true});
+  });
+ }
+ if(window.MutationObserver){
+  observer=new MutationObserver(schedule);
+  observer.observe(main,{childList:true,subtree:true});
+ }
+ fix99();schedule();
+ [300,1200].forEach(function(ms){setTimeout(fix99,ms);});
+})();
+</script>
 </body>
 </html>
