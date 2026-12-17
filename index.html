@@ -12414,5 +12414,115 @@ fix91((main.dataset.page||'blog').replace(/_(87|88|90|91)$/,''));
 })();
 </script>
 
+
+<!-- 92차 수정 레이어: 모바일 호환 -->
+<style>
+/* 92차: 390px 폰 기준 모바일 레이아웃 (미디어쿼리 안에서만) */
+@media(max-width:820px){
+ html,body{overflow-x:hidden;max-width:100%}
+ .layout{flex-direction:column!important;height:auto!important;min-height:100dvh;overflow:visible!important}
+ .content{width:100%!important;max-width:100%;height:auto!important;overflow:visible!important;min-width:0}
+ /* 사이드바 = 왼쪽 드로어 */
+ .sidebar{display:flex!important;position:fixed!important;left:0;top:0;bottom:0;z-index:90;
+  width:min(84vw,300px)!important;flex:none!important;height:100dvh!important;max-height:100dvh;
+  transform:translateX(-105%);transition:transform .22s ease;overflow-y:auto!important;
+  border-right:1px solid var(--line);border-bottom:0;box-shadow:8px 0 24px rgba(0,0,0,.14);background:#fff}
+ .sidebar.open{transform:translateX(0)}
+ .sidebar .logo{padding:14px 16px 8px;font-size:18px}
+ .sidebar .collapse{display:none!important}
+ .sidebar .planbox,.sidebar .favnote{display:block!important}
+ .nav{display:block!important;overflow:visible!important;padding:2px 12px 28px}
+ .nav h4{display:flex!important;margin:20px 8px 6px}
+ .nav a{flex:none;height:44px;padding:0 8px;margin:0 0 4px;font-size:14px;border:0;border-radius:8px;background:transparent;white-space:nowrap}
+ .nav a svg{width:18px;height:18px;flex-basis:18px}
+ .nav a .medalwrap,.nav a .badge{display:inline-flex!important}
+ .navbackdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:85}
+ .navbackdrop.open{display:block!important}
+ .hamburger{display:block!important;flex:0 0 auto;padding:6px 4px}
+ .simplemenu{display:none!important}
+ /* 상단 바 */
+ .topbar{height:56px;flex-basis:56px;padding:0 12px!important;gap:6px;max-width:100%}
+ .topbar h1{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ .topbar .info{display:none}
+ .topbar .presence,.topbar .topdiv,.topbar .pname{display:none!important}
+ .topbar .right{gap:10px;margin-left:auto;flex:0 0 auto}
+ .pagebanner{flex-wrap:wrap;padding:10px 12px;row-gap:6px;max-width:100%}
+ /* 본문 */
+ .main,body.wide77 .main,body.wide78 .main,body.wide86 .main,body.wide87 .main,body.wide88 .main{
+  width:100%!important;max-width:100%!important;margin:0!important;padding:16px 14px 96px!important;min-width:0}
+ .main h2{font-size:24px!important;line-height:1.3}
+ .main h3{font-size:15px}
+ .card{padding:14px;max-width:100%}
+ .main div,.main section,.main article{max-width:100%}
+ .main img,.main svg,.main video,.main canvas,.main iframe{max-width:100%;height:auto}
+ .main pre,.main code{overflow-x:auto;max-width:100%}
+ /* 그리드: 기본 1열, 작은 카드 2열 */
+ .main [class*="grid"]{grid-template-columns:1fr!important}
+ .main .grid88-4,.main .stat4,.main .gradecards,.main .stats84{grid-template-columns:1fr 1fr!important}
+ .main .shortcut{grid-template-columns:1fr!important}
+ .footer77 .cols,.footer78 .cols,[class*="footer"] .cols{grid-template-columns:1fr!important}
+ .map87{column-count:1!important;columns:1!important}
+ /* 입력+버튼 */
+ .main input,.main select,.main textarea{max-width:100%!important;min-width:0!important}
+ .main .row{flex-wrap:wrap}
+ .main button{max-width:100%}
+ /* 탭·세그먼트 가로 스크롤 */
+ .tabs,.seg,.utabs,.gradetabs,.tabs74,.tabs78{overflow-x:auto;flex-wrap:nowrap!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%}
+ .tabs::-webkit-scrollbar,.seg::-webkit-scrollbar,.utabs::-webkit-scrollbar{display:none}
+ .tabs button,.seg button,.utabs button{flex:0 0 auto}
+ /* 표: 래퍼 안에서만 가로 스크롤 */
+ .tblwrap92{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin-bottom:4px}
+ .tblwrap92 table{min-width:480px}
+ .main table{max-width:none}
+ th,td{padding:9px 10px;white-space:nowrap}
+ /* 검은 상단 내비 */
+ .nav87,.nav88,.nav90,.nav91{flex-wrap:wrap!important;margin-left:-14px!important;margin-right:-14px!important;
+  padding:12px 14px!important;gap:8px 14px!important;max-width:calc(100% + 28px)}
+ .nav87 a,.nav88 a,.nav90 a,.nav91 a{font-size:13px!important}
+ .right87,.right88,.right90{margin-left:0!important;flex-wrap:wrap}
+ /* 캐러셀·바로가기 */
+ #promoCard{width:100%!important;flex-direction:column!important;align-items:stretch!important;max-width:100%}
+ .promo61peek,.promo67peek,.promo68peek,.promo69peek{display:none!important}
+ .sc{max-width:100%}
+ /* 팝업·모달·프로필 메뉴 */
+ .pmenu{width:min(240px,calc(100vw - 24px))}
+ .modal54{padding:12px}
+ .modal54 .box{max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;padding:18px}
+ [class*="pop6"],[class*="pop7"],[class*="pop8"],[class*="pop9"]{max-width:calc(100vw - 24px)!important}
+ /* 하단 고정 버튼 */
+ .hanjultalk{width:50px;height:50px;right:14px;bottom:14px;z-index:40}
+ .basket{width:100%!important;flex:none!important}
+ .main *{min-width:0}
+ .tblwrap92 table{min-width:480px}
+}
+</style>
+<script>
+(function(){
+ /* 햄버거: 모바일에서 사이드바 드로어 토글 (simplepage 여부 무관) */
+ var hb=document.querySelector('.hamburger');
+ if(hb){hb.onclick=function(e){e.preventDefault();
+  var sb=document.getElementById('sidebar'),bd=document.getElementById('navBackdrop');
+  var open=sb.classList.toggle('open');bd.classList.toggle('open',open);};}
+ var bd=document.getElementById('navBackdrop');
+ if(bd){bd.onclick=function(){document.getElementById('sidebar').classList.remove('open');
+  var sm=document.getElementById('simpleMenu');if(sm)sm.classList.remove('open');
+  this.classList.remove('open')};}
+ /* 표를 가로 스크롤 래퍼로 감싸기 */
+ function wrapTables(root){
+  (root||document).querySelectorAll('.main table').forEach(function(t){
+   var par=t.parentElement;
+   if(!par||par.classList.contains('tblwrap92'))return;
+   if(par.style&&par.style.overflowX==='auto')return;
+   var w=document.createElement('div');w.className='tblwrap92';
+   par.insertBefore(w,t);w.appendChild(t);});}
+ wrapTables(document);
+ var main=document.getElementById('main');
+ if(main&&window.MutationObserver){
+  var pending=false;
+  new MutationObserver(function(){if(pending)return;pending=true;
+   requestAnimationFrame(function(){pending=false;wrapTables(document);});})
+   .observe(main,{childList:true,subtree:true});}
+})();
+</script>
 </body>
 </html>
