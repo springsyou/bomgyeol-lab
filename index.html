@@ -13049,5 +13049,145 @@ html,body{overflow-x:clip!important;max-width:100%}
  })();
 })();
 </script>
+
+<!-- 97차 수정: 모바일 UI/UX 전면 재작업 (820px 이하만, 데스크톱 무영향) -->
+<style>
+@media(max-width:820px){
+ :root{--pink:#F3C5CF;--pink-h:#E8A9BC;--accent:#DF8AA6;--ink97:#2B2C31}
+ html,body{overflow-x:clip!important;max-width:100%}
+ body{font-size:15px;line-height:1.55;color:var(--ink97);-webkit-tap-highlight-color:transparent}
+ *,*::before,*::after{box-sizing:border-box}
+ .layout{flex-direction:column!important;height:auto!important;min-height:100dvh;overflow:visible!important}
+ .content{width:100%!important;max-width:100%;height:auto!important;overflow:visible!important;min-width:0}
+ /* 검은 데스크톱 내비는 모바일에서 숨기고 드로어로 대체 */
+ .nav87,.nav88,.nav90,.nav91,.simplemenu{display:none!important}
+ /* 상단 바: 햄버거 + 제목 + 프로필 한 줄 고정 */
+ .topbar{position:sticky!important;top:0;z-index:60;height:56px!important;flex-basis:56px;
+  display:flex;align-items:center;gap:4px;padding:0 8px 0 4px!important;max-width:100%;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #f0e2e6}
+ .hamburger,.hb93{display:flex!important;align-items:center;justify-content:center;
+  width:44px;height:44px;min-width:44px;padding:0!important;font-size:22px;border-radius:12px;color:var(--ink97)}
+ .hamburger:active,.hb93:active{background:var(--pink)}
+ .topbar h1{font-size:17px!important;font-weight:700;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;min-width:0;flex:1 1 auto;margin:0}
+ .topbar .info,.topbar .presence,.topbar .topdiv,.topbar .pname{display:none!important}
+ .topbar .right{display:flex;align-items:center;gap:2px;margin-left:auto;flex:0 0 auto}
+ .topbar .right>svg{width:44px!important;height:44px;padding:11px;border-radius:12px}
+ .topbar .profile{display:flex;align-items:center;min-width:44px;min-height:44px;justify-content:center}
+ .topbar .avatar{width:34px;height:34px;border-radius:50%;background:var(--pink);
+  display:flex;align-items:center;justify-content:center;font-weight:700}
+ .pmenu{width:min(260px,calc(100vw - 24px));right:0}
+ /* 드로어 */
+ .sidebar{display:flex!important;flex-direction:column;position:fixed!important;left:0;top:0;bottom:0;z-index:90;
+  width:min(86vw,320px)!important;flex:none!important;height:100dvh!important;max-height:100dvh;
+  transform:translateX(-105%);transition:transform .24s ease;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;background:#fff;border-right:1px solid #f0e2e6;
+  box-shadow:12px 0 32px rgba(43,44,49,.16);padding-bottom:env(safe-area-inset-bottom)}
+ .sidebar.open{transform:translateX(0)}
+ .sidebar .logo{display:flex;align-items:center;gap:8px;padding:16px 18px 10px;font-size:19px;font-weight:800}
+ .sidebar .logo .mark{width:34px;height:34px;border-radius:10px;background:var(--pink);
+  display:flex;align-items:center;justify-content:center}
+ .sidebar .logo b{display:inline!important}
+ .sidebar .collapse{display:none!important}
+ .nav{display:block!important;overflow:visible!important;padding:4px 12px 32px}
+ .nav h4{display:flex!important;align-items:center;margin:20px 8px 6px;font-size:12.5px;
+  font-weight:700;color:#9a8f94;letter-spacing:.02em}
+ .nav a{display:flex!important;align-items:center;gap:10px;min-height:48px;padding:6px 10px;
+  margin:0 0 2px;font-size:15px;border:0;border-radius:12px;background:transparent;
+  white-space:normal;color:var(--ink97)}
+ .nav a:active{background:var(--pink)}
+ .nav a.on,.nav a.active{background:#fbeef2;font-weight:700}
+ .nav a span.lbl{display:inline!important;flex:1 1 auto;min-width:0}
+ .nav a svg{width:19px;height:19px;flex:0 0 19px}
+ .nav a .medalwrap,.nav a .badge{display:inline-flex!important;flex:0 0 auto}
+ .navbackdrop{display:none;position:fixed;inset:0;background:rgba(43,44,49,.42);z-index:85}
+ .navbackdrop.open{display:block!important}
+ body.drawer97{overflow:hidden!important}
+ /* 본문 */
+ .main,body.wide77 .main,body.wide78 .main,body.wide86 .main,body.wide87 .main,
+ body.wide88 .main,body.homepage .main{width:100%!important;max-width:100%!important;margin:0!important;
+  padding:16px 16px calc(96px + env(safe-area-inset-bottom))!important;min-width:0}
+ .main h2{font-size:21px!important;line-height:1.32;font-weight:800;margin:4px 0 8px;word-break:keep-all}
+ .main h3{font-size:16px!important;line-height:1.4;font-weight:700}
+ .main p{font-size:14.5px;line-height:1.6;overflow-wrap:anywhere}
+ .main *{min-width:0}
+ .main img,.main svg,.main video,.main canvas,.main iframe{max-width:100%;height:auto}
+ .main pre,.main code{overflow-x:auto;max-width:100%}
+ /* 카드·그리드 */
+ .card,.sc{padding:16px!important;border-radius:16px!important;max-width:100%;margin-bottom:12px}
+ .main [class*="grid"]{grid-template-columns:1fr!important;gap:12px!important}
+ .main .grid88-4,.main .stat4,.main .gradecards,.main .stats84,
+ .main .grid87-3,.main .grid90-3{grid-template-columns:1fr 1fr!important}
+ .main .shortcut{grid-template-columns:1fr!important;gap:12px!important}
+ [class*="footer"] .cols{grid-template-columns:1fr!important}
+ .map87{column-count:1!important;columns:1!important}
+ /* 입력 + 버튼: 세로 배치, 버튼 전체 폭 */
+ .main input,.main select,.main textarea{max-width:100%!important;min-width:0!important;
+  min-height:48px;font-size:16px!important;border-radius:12px;padding:10px 14px}
+ .main textarea{min-height:96px}
+ .main button{min-height:48px;max-width:100%;border-radius:12px;font-size:15px;padding:10px 16px}
+ .main .row:has(>input):has(>button),.main form:has(input):has(button){
+  display:flex;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+ .main .row:has(>input):has(>button)>input,
+ .main .row:has(>input):has(>button)>button{width:100%!important;flex:none!important}
+ .main .row{flex-wrap:wrap;gap:8px}
+ /* 탭: 가로 스크롤, 선택 상태 또렷하게 */
+ .tabs,.seg,.utabs,.gradetabs,.tabs74,.tabs78{display:flex;overflow-x:auto;flex-wrap:nowrap!important;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%;gap:6px;padding-bottom:2px}
+ .tabs::-webkit-scrollbar,.seg::-webkit-scrollbar,.utabs::-webkit-scrollbar,
+ .gradetabs::-webkit-scrollbar{display:none}
+ .tabs button,.seg button,.utabs button,.gradetabs button,.tabs a,.seg a{
+  flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:999px;font-size:14px;white-space:nowrap}
+ .tabs button.on,.seg button.on,.utabs button.on,.gradetabs button.on,
+ .tabs .active,.seg .active{background:var(--accent)!important;color:#fff!important;font-weight:700}
+ /* 표: 래퍼 안에서만 가로 스크롤, 글자 안 잘림 */
+ .tbl96,.tbl91,.tbl90,.tblwrap92{overflow-x:auto;-webkit-overflow-scrolling:touch;
+  max-width:100%;border-radius:12px;margin-bottom:12px}
+ .main table{min-width:480px;max-width:none;border-collapse:collapse}
+ .main th,.main td{padding:10px 12px;font-size:13.5px;white-space:nowrap;text-align:left}
+ .main thead th{background:#fbeef2;font-weight:700}
+ /* 캐러셀: 한 장, 고정 높이, 겹침 없음 */
+ #promoCard{width:100%!important;max-width:100%;min-height:168px;flex-direction:column!important;
+  align-items:stretch!important;overflow:hidden;position:relative;border-radius:16px;padding:18px!important}
+ #promoCard>*{max-width:100%}
+ .promo61peek,.promo67peek,.promo68peek,.promo69peek,#promoCard .peek{display:none!important}
+ #promoCard button{min-width:44px;min-height:44px}
+ /* 모달·팝업 */
+ .modal54{padding:12px}
+ .modal54 .box{max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;
+  padding:20px;border-radius:18px}
+ [class*="pop6"],[class*="pop7"],[class*="pop8"],[class*="pop9"]{max-width:calc(100vw - 24px)!important}
+ /* 하단 고정 버튼·여백 */
+ .hanjultalk{width:52px;height:52px;right:16px;
+  bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;border-radius:50%}
+ .basket{width:100%!important;flex:none!important}
+ a,button{-webkit-tap-highlight-color:transparent}
+ :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+}
+@media(max-width:820px) and (prefers-reduced-motion:reduce){
+ .sidebar{transition:none}
+}
+</style>
+<script>
+(function(){
+ /* 97차: 드로어 열림 상태만 관리 (이벤트 기반, 화면 재렌더 없음) */
+ var sb=document.getElementById('sidebar'),bd=document.getElementById('navBackdrop');
+ if(!sb)return;
+ function sync(){
+  var open=sb.classList.contains('open');
+  document.body.classList.toggle('drawer97',open&&window.innerWidth<=820);
+  document.querySelectorAll('.hamburger,.hb93').forEach(function(b){
+   b.setAttribute('aria-expanded',open?'true':'false');});
+ }
+ document.addEventListener('click',function(e){
+  if(e.target.closest('.hamburger,.hb93,.navbackdrop,.nav a,.sidebar .logo'))setTimeout(sync,0);
+ });
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&sb.classList.contains('open')){
+   sb.classList.remove('open');if(bd)bd.classList.remove('open');sync();}
+ });
+ sync();
+})();
+</script>
 </body>
 </html>
