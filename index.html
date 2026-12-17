@@ -13540,5 +13540,105 @@ html,body{overflow-x:clip!important;max-width:100%}
   border:0!important;color:var(--muted,#8a8a8a)!important;text-align:left!important}
 }
 </style>
+
+<!-- 101차 수정: 모바일 전면 검수 (820px 이하만, 데스크톱 무영향) -->
+<style>
+@media(max-width:820px){
+ /* 상단 바: 홈·커뮤니티에서도 햄버거·제목·프로필 항상 표시 */
+ body[class] .topbar,.topbar{display:flex!important;align-items:center;gap:8px;padding:0 12px!important;min-height:52px}
+ .topbar .presence,.topbar .topdiv,.topbar .pname{display:none!important}
+ .topbar h1{font-size:17px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+ .topbar .right{margin-left:auto;display:flex;align-items:center;gap:4px}
+ .topbar .hamburger{min-width:44px;min-height:44px;flex:0 0 auto}
+ .topbar .topLogo{white-space:nowrap}
+ /* 배너: 내용 높이만큼만, 이미지 우상단 작게, x 모서리, 오늘 하루 안 보기 하단 우측 */
+ #promoCard{display:block!important;padding:14px 16px 12px!important;min-height:0!important;width:100%!important}
+ #promoCard>div:first-child{position:absolute!important;left:auto!important;right:14px;top:36px;width:auto!important;padding:0!important;margin:0!important}
+ #promoCard>div:first-child svg{height:40px!important;width:auto!important}
+ #promoCard>div:nth-child(2)>div{padding:0!important}
+ #promoTitle{font-size:16px!important;line-height:1.35;padding-right:62px}
+ #promoKicker{font-size:11.5px!important;margin:2px 0 0!important;padding-right:62px}
+ #promoDesc61{font-size:13px!important;line-height:1.45;margin:4px 0 8px!important;padding-right:62px}
+ #promoBtn{display:inline-flex;align-items:center;min-height:36px;font-size:13.5px;font-weight:700}
+ #promoCnt{font-size:12px;margin-left:6px}
+ #promoCard .promoChip62{min-height:36px!important;height:36px;padding:0 14px!important;font-size:13px;margin-left:8px;vertical-align:middle}
+ #promoCard>div:nth-child(3){position:absolute!important;top:2px;right:2px;padding:0!important;margin:0!important}
+ #promoCard>div:nth-child(3) button.x{width:36px;height:36px;min-height:36px;padding:0!important;font-size:13px}
+ #promoCard>button.ghost.today99out{position:absolute!important;right:12px!important;bottom:8px!important;
+  width:auto!important;height:28px!important;min-height:28px!important;margin:0!important;padding:0 4px!important;
+  font-size:12px!important;background:none!important;border:0!important;color:var(--muted,#8a8a8a)!important}
+ /* 홈 히어로: 입력·버튼 세로, 카드 조밀 */
+ main[data-page^="home"] h2{font-size:24px!important;line-height:1.35}
+ main[data-page^="home"] p:has(>input){flex-direction:column!important;gap:8px!important}
+ main[data-page^="home"] p:has(>input) input{width:100%!important;min-width:0!important;height:50px}
+ main[data-page^="home"] p:has(>input) button{width:100%!important;height:50px}
+ main[data-page^="home"] .card{min-height:0!important;padding:16px!important;margin-bottom:10px!important}
+ main[data-page^="home"] .card *{min-height:0!important}
+ /* 필터·티어·탭: 가로 스크롤 또는 2열, 잘림 없음 */
+ .seg.botab,.tabs78{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%}
+ .seg.botab::-webkit-scrollbar,.tabs78::-webkit-scrollbar{display:none}
+ .seg.botab>* ,.tabs78>*{flex:0 0 auto!important}
+ .filterrow{gap:8px!important;flex-wrap:wrap!important}
+ .filterrow select{flex:1 1 44%!important;min-width:0!important}
+ .filterrow .searchwrap,.filterrow input[type=text],main .searchwrap{flex:1 1 100%!important;min-width:0!important;width:100%!important}
+ main .searchwrap input{width:100%!important;padding-left:40px!important}
+ .seg.botab button{font-size:13px!important;padding:0 12px!important;white-space:nowrap}
+ .filterrow .ghost{flex:1 1 auto!important}
+ /* 표 래퍼 가로 스크롤 */
+ .tbl101{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+ .tbl101 table{min-width:480px}
+ /* 재작성 방식 카드 1열 */
+ main[data-page="rewriter"] .modecards,.modecards{grid-template-columns:1fr!important;gap:8px!important}
+ main[data-page="rewriter"] .modecard .small{white-space:normal!important}
+ main p{overflow-wrap:anywhere}
+ .modecard{min-height:0!important}
+ /* 실험실·생산성 카드 조밀 */
+ .grid56{gap:10px!important}
+ .grid56>*{min-height:0!important;padding:16px!important}
+ /* 중복 페이저 제거 */
+ main:has(.pager61) .pager60{display:none!important}
+ /* 입력 글자 16px (iOS 확대 방지), 터치 영역 */
+ main input,main select,main textarea{font-size:16px!important}
+ main button{min-height:40px}
+ .hanjultalk{width:52px!important;height:52px!important}
+ /* 본문 여백 조밀 */
+ .main{padding:14px 14px 96px!important}
+ main .card{margin-bottom:12px}
+}
+</style>
+<script>
+(function(){
+ /* 101차: 표를 가로 스크롤 래퍼로 감싸기. interval 없음, DOM 변경 시에만. */
+ if(window._fix101)return;window._fix101=1;
+ var main=document.getElementById('main');if(!main)return;
+ function fix101(){
+  try{
+   if(window.innerWidth>820)return;
+   main.querySelectorAll('table').forEach(function(t){
+    if(t.parentElement&&t.parentElement.classList.contains('tbl101'))return;
+    var w=document.createElement('div');w.className='tbl101';
+    t.parentElement.insertBefore(w,t);w.appendChild(t);
+   });
+  }catch(e){}
+ }
+ var queued=false,observer=null;
+ function schedule(){
+  if(queued)return;queued=true;
+  requestAnimationFrame(function(){
+   queued=false;
+   if(observer)observer.disconnect();
+   fix101();
+   if(observer)observer.observe(main,{childList:true,subtree:true});
+  });
+ }
+ if(window.MutationObserver){
+  observer=new MutationObserver(schedule);
+  observer.observe(main,{childList:true,subtree:true});
+ }
+ fix101();schedule();
+ [300,1200].forEach(function(ms){setTimeout(fix101,ms);});
+})();
+</script>
 </body>
 </html>
