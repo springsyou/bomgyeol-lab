@@ -12615,5 +12615,135 @@ fix91((main.dataset.page||'blog').replace(/_(87|88|90|91)$/,''));
     var bd=document.getElementById('navBackdrop');if(bd)bd.classList.remove('open');}});});
 })();
 </script>
+
+<!-- 94차 수정: 겹침 제거·화면 안정화 -->
+<style>
+*{animation:none!important;transition:none!important}
+#promo94{position:relative;overflow:hidden;width:100%;box-sizing:border-box;min-height:198px;margin-bottom:0}
+#promo94 .p94in{display:flex;gap:20px;align-items:center;padding:24px 48px;text-align:left}
+#promo94 .p94txt{flex:1;min-width:0}
+#promo94 .p94img{flex:0 0 140px;width:140px;height:105px}
+#promo94 .p94cnt{position:absolute;right:16px;bottom:12px;display:flex;gap:8px;align-items:center}
+#promo94 .p94arrow{position:absolute;top:50%;transform:translateY(-50%);border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);z-index:2}
+.shortcut94{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.shortcut94 .sc94{min-height:96px;box-sizing:border-box}
+@media(max-width:820px){
+ #promo94{min-height:220px}
+ #promo94 .p94in{flex-direction:column;align-items:flex-start;padding:20px 40px 44px;gap:12px}
+ #promo94 .p94img{flex-basis:105px}
+ .shortcut94{grid-template-columns:1fr}
+ .shortcut94 .sc94{min-height:72px}
+}
+</style>
+<script>
+(function(){
+ var main=document.getElementById('main');if(!main)return;
+ var SLIDES=[
+ ['늑대플 · AI 글쓰기','블로그 글 한 편을 사진 몇 장으로','올린 사진과 준비한 정보로 에디터에 바로 씁니다.','자세히 보기 >'],
+ ['늑대플 · 품앗이','인플루언서가 내 새글마다 댓글을 남기는 품앗이','—','현황 보기 >'],
+ ['늑대플 · 서이추','키워드로 잠재 이웃을 찾아 서로이웃 신청까지','공감한 블로거에게 인사말을 담아 하루 100건까지 신청합니다.','사용법 보기 >'],
+ ['늑대플 · 인플 맞팬','인플루언서라면, 맞팬 관리를 한 창에서','상대만 팬 한 인플루언서에게 한 번에 맞팬합니다.','사용법 보기 >'],
+ ['늑대플 · 클립 관리','클립 팔로우 파도타기부터 맞팔 정리까지','팔로우 파도타기, 맞팔 정리, 엑셀 저장까지.','사용법 보기 >'],
+ ['늑대플 · 숏폼 생성','블로그 글 한 편을 세로 숏폼 영상으로','—','사용법 보기 >']];
+ var pi=0,closed=false;
+ function killIntervals(){
+  /* 기존 레이어들의 주기 가드·캐러셀 타이머 전부 정지 */
+  for(var i=1;i<30000;i++){try{clearInterval(i);}catch(e){}}
+  ['_promoTimer','_promo68Timer','_promo69Timer','_promo71Timer','_promo72Timer'].forEach(function(k){
+   if(window[k]){clearInterval(window[k]);window[k]=null;}});
+  window._chk94=null;
+ }
+ function esc94(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+ function renderPromo(){
+  var host=document.getElementById('promo94');if(!host||closed)return;
+  var d=SLIDES[pi];
+  host.innerHTML='<button class="p94arrow" style="left:10px" aria-label="이전">‹</button>'
+   +'<button class="p94arrow" style="right:10px" aria-label="다음">›</button>'
+   +'<div class="p94in"><div class="p94txt">'
+   +'<div class="small" style="font-size:12px;font-weight:600;margin-bottom:6px">'+esc94(d[0])+'</div>'
+   +'<b style="font-size:19px;font-weight:700;line-height:1.4;display:block">'+esc94(d[1])+'</b>'
+   +'<p class="small" style="margin:8px 0 14px;font-size:14px;line-height:1.6">'+esc94(d[2])+'</p>'
+   +'<a href="#" onclick="return false" style="font-size:13px;font-weight:600">'+esc94(d[3])+'</a></div>'
+   +'<svg class="p94img" viewBox="0 0 120 90" width="140" height="105"><rect x="8" y="14" width="72" height="56" rx="8" fill="#fde8ee"/><circle cx="92" cy="30" r="16" fill="#f3c5cf"/><path d="M20 58c10-14 20-20 30-20s18 8 26 20" fill="none" stroke="#df8aa6" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="30" r="6" fill="#df8aa6"/></svg></div>'
+   +'<div class="p94cnt"><span class="small">'+(pi+1)+' / 6</span>'
+   +'<button aria-label="닫기" style="border:0;background:none;cursor:pointer;color:var(--muted);font-size:14px;padding:0">×</button></div>';
+  var arrows=host.querySelectorAll('.p94arrow');
+  arrows[0].onclick=function(){pi=(pi+5)%6;renderPromo();};
+  arrows[1].onclick=function(){pi=(pi+1)%6;renderPromo();};
+  host.querySelector('.p94cnt button').onclick=function(){closed=true;host.remove();};
+ }
+ function isBlog(){
+  var pg=(main.dataset.page||'').replace(/_8[0-9]$|_9[0-9]$/,'');
+  return pg==='blog'||!!document.getElementById('promoCard')||!!document.getElementById('promo94');
+ }
+ function sanitize(){
+  killIntervals();
+  /* peek·빈 핑크 박스 제거 */
+  main.querySelectorAll('[class*="peek"]').forEach(function(el){el.remove();});
+  if(!isBlog()){
+   main.querySelectorAll('#promoCard,#promo94').forEach(function(el){el.remove();});
+   return;
+  }
+  /* 캐러셀: 구 카드 전부 제거하고 정적 단일 슬라이드 하나로 교체 */
+  var olds=main.querySelectorAll('#promoCard');
+  var host=document.getElementById('promo94');
+  if(olds.length&&!closed){
+   if(!host){
+    host=document.createElement('div');host.id='promo94';host.className='card';
+    olds[0].parentNode.insertBefore(host,olds[0]);
+    /* 카드 옆 빈 박스(절대배치 빈 div) 제거 */
+    var wrap=host.parentNode;
+    if(wrap)wrap.querySelectorAll(':scope > div').forEach(function(el){
+     if(el!==host&&el.textContent.trim()===''&&!el.querySelector('input,button,a'))el.remove();});
+    renderPromo();
+   }
+   olds.forEach(function(el){el.remove();});
+  }
+  if(closed&&host)host.remove();
+  /* 실험실 링크 1개만 */
+  var labs=[...main.querySelectorAll('a')].filter(function(a){
+   return a.textContent.trim().includes('실험실 전체 보기');});
+  labs.forEach(function(a,i){if(i>0){var par=a.parentElement;
+   if(par&&par.children.length===1&&par.textContent.trim()===a.textContent.trim())par.remove();
+   else a.remove();}});
+  /* 바로가기 카드: 중복이면 깨끗한 3개로 재구성 */
+  var scs=main.querySelectorAll('.shortcut .sc,.shortcut94 .sc94');
+  var dup=false;
+  scs.forEach(function(sc){
+   var t=sc.textContent;
+   if((t.match(/바로가기/g)||[]).length>1)dup=true;
+   ['커뮤니티','통계','로직'].forEach(function(n){
+    if((t.split(n).length-1)>2)dup=true;});});
+  if(scs.length&&dup){
+   var box=scs[0].closest('.shortcut,.shortcut94')||scs[0].parentNode;
+   var items=[['community','커뮤니티'],['blogStats','통계'],['blogLogic','로직']];
+   box.className='shortcut94';
+   box.innerHTML=items.map(function(i){
+    return '<div class="sc94 card" style="cursor:pointer;margin:0" onclick="go(\''+i[0]+'\')">'
+     +'<b style="display:block;font-size:16px">'+i[1]+'</b>'
+     +'<a href="#" onclick="return false" style="font-size:13px;font-weight:600">바로가기 &gt;</a></div>';}).join('');
+  }
+ }
+ /* 화면 전환 시 1회 정리 (주기 재렌더 없음) */
+ var _go94=window.go;
+ if(_go94&&!window._go94wrapped){
+  window._go94wrapped=1;
+  window.go=function(id){_go94(id);
+   [30,300,1000,2500].forEach(function(ms){setTimeout(sanitize,ms);});};
+ }
+ sanitize();
+ [300,1000,2500,6000].forEach(function(ms){setTimeout(sanitize,ms);});
+ /* 안정 후에는 아무것도 건드리지 않는 감시: 중복이 다시 생길 때만 정리 */
+ function startChk(){
+  if(window._chk94)return;
+  window._chk94=setInterval(function(){
+   var bad=main.querySelectorAll('#promoCard,[class*="peek"]').length>0
+    ||[...main.querySelectorAll('a')].filter(function(a){
+      return a.textContent.trim().includes('실험실 전체 보기');}).length>1;
+   if(bad){sanitize();startChk();}
+  },800);}
+ startChk();
+})();
+</script>
 </body>
 </html>
