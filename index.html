@@ -731,23 +731,30 @@ main[data-page="highValue"] .flatcard{background:#f8f8f8;border:1px solid var(--
 <body>
 <div class="layout">
 <aside class="sidebar" id="sidebar">
-  <div class="logo"><span class="mark">봄</span><b>봄결랩</b><button class="collapse" title="메뉴 접기" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">‹</button></div>
+  <div class="logo" style="cursor:pointer" onclick="go('home')"><span class="mark">봄</span><b>봄결랩</b><button class="collapse" title="메뉴 접기" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">‹</button></div>
   <nav class="nav" id="nav"></nav>
 </aside>
+<div class="navbackdrop" id="navBackdrop" onclick="document.getElementById('sidebar').classList.remove('open');this.classList.remove('open')"></div>
 <div class="content">
 <header class="topbar">
+  <button class="hamburger" aria-label="메뉴 열기" onclick="document.getElementById('sidebar').classList.toggle('open');document.getElementById('navBackdrop').classList.toggle('open')">☰</button>
   <h1 id="topTitle">블로그 분석</h1>
   <svg class="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#c9c9c9"/><path d="M12 11v5M12 7.8h.01" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <span class="presence"><span class="dot">●</span> 봄결랩 564 명 접속</span>
   <div class="right">
-    <span class="presence"><span class="dot">●</span> 봄결랩 564 명 접속</span>
     <span class="topdiv"></span>
-    <svg title="검색" style="width:20px;height:20px;flex:0 0 auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <svg title="검색" onclick="window.openGuideSearch&&window.openGuideSearch()" style="width:20px;height:20px;flex:0 0 auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
     <svg title="알림" style="width:20px;height:20px;flex:0 0 auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>
     <div class="profile" onclick="document.getElementById('pmenu').classList.toggle('open')">
       <div class="avatar">봄</div><span class="pname">uueni</span><span>⌄</span>
       <div class="pmenu" id="pmenu">
+        <div class="plan-name">uueni</div>
+        <div class="plan-sub">구글 로그인</div>
         <div class="plan-name">Basic</div>
         <div class="plan-sub">월 구독 중</div>
+        <div>구독기간 <span style="float:right;color:var(--muted)">—</span></div>
+        <div>다음 결제일 <span style="float:right;color:var(--muted)">—</span></div>
+        <button style="width:100%;height:38px;border:0;border-radius:8px;background:#ffe14d;color:#5c4a00;font-weight:700;cursor:pointer;margin:6px 0">구독자 대화방 입장</button>
         <div>내 정보 수정</div>
         <div>이용권 관리</div>
         <div>로그아웃</div>
@@ -758,19 +765,19 @@ main[data-page="highValue"] .flatcard{background:#f8f8f8;border:1px solid var(--
 <div id="pageBanner"></div>
 <main class="main" id="main"></main>
 </div>
-<button class="hanjultalk" title="한줄톡"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 3.5h17v12h-11l-6 5v-5z"/></svg><span class="cnt">—</span></button>
+<button class="hanjultalk" title="한줄톡"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 3.5h17v12h-11l-6 5v-5z"/></svg><span class="cnt">0</span></button>
 </div>
 <script>
 const MENU=[
  {group:"즐겨찾기",fav:true,items:[]},
- {group:"블로그 분석",items:[["블로그 분석","blog","free"],["봄결랩 랭킹","ranking","lock"],["블로그 일괄 조회","blogBulk","lockblue"],["블로그 노출 성과","exposure","beta"]]},
+ {group:"블로그 분석",items:[["블로그 분석","blog","free"],["블라이 랭킹","ranking","lock"],["블로그 일괄 조회","blogBulk","lockblue"],["블로그 노출 성과","exposure","beta"]]},
  {group:"키워드 분석",items:[["키워드 분석","keyword","free"],["키워드 연결 분석","linkAnalysis",""],["블루오션 키워드","blueOcean",""],["통합검색 영역 분석","searchArea",""],["고단가 상업 키워드","highValue",""],["키워드 노출 내역","exposureLog",""],["키워드 인사이트","insight","lock"]]},
  {group:"포스팅 분석",items:[["포스팅 통합 분석","post",""],["경쟁 포스팅 분석","competitor","lock"],["자동완성 색인 분석","autocomplete","lock"]]},
  {group:"순위 분석",items:[["순위 일괄 분석","rankBulk","lock"],["순위 모니터링","rankMonitor","lock"],["통합검색 노출 분석","rankExposure","lock"]]},
  {group:"AI 메이트",items:[["메이트 랭킹","mate",""],["메이트 월간 변동","mateMonthly",""]]},
  {group:"인플루언서",items:[["키워드 챌린지","challenge",""],["인플루언서 순위 분석","influencerRank","lock"],["키워드 챌린지 색인 분석","challengeIndex","lock"]]},
  {group:"AI 서비스",items:[["AI 제목 추천","homeTitle",""],["AI 원고 재작성","rewriter",""],["홈판 분석","homeAnalysis","lock"]]},
- {group:"확장기능",items:[["자동화 실험실","autoLab",""],["생산성 도구","productivity",""],["확장앱 연결","extension",""],["봄결랩 미션","mission",""],["커뮤니티 게시판","community",""],["블로그 통계","blogStats",""],["블로그 로직","blogLogic",""],["전체 기능","allFeatures",""]]},
+ {group:"확장기능",items:[["자동화 실험실","autoLab",""],["생산성 도구","productivity",""],["확장앱 연결","extension",""],["블라이 미션","mission",""],["커뮤니티 게시판","community",""],["블로그 통계","blogStats",""],["블로그 로직","blogLogic",""],["전체 기능","allFeatures",""]]},
  {group:"고객지원",items:[["오픈채팅방","openChat","talk"],["이용 가이드","guide",""]]},
 ];
 const ICONS={
@@ -899,7 +906,7 @@ MENU.forEach(g=>{
     if(id==='openChat')a.innerHTML=`<span class="lbl">${name}</span><span class="badge talk" style="margin-left:-6px">TALK</span>`;
     else if(id==='guide')a.innerHTML=`<span class="lbl">${name}</span>`;
     else a.innerHTML=menuIcon(id)+`<span class="lbl">${name}</span>`+(BADGE[b]||'');
-    a.onclick=()=>go(id);
+    a.onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('navBackdrop')?.classList.remove('open');if(a.classList.contains('locked'))window.showPremium&&window.showPremium(name);else go(id)};
     nav.appendChild(a);
     if(id==='extension'){const d=document.createElement('div');d.className='menudivider';nav.appendChild(d)}
   });
@@ -989,7 +996,7 @@ const STUB_SCREENS={
  linkAnalysis:{body:`<div class="plain"><div class="labelrow"><label class="flabel">키워드 입력</label><svg class="ic" style="margin-left:auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" onclick="copyVal('linkKw')"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></div>
    <input type="text" id="linkKw" placeholder="키워드를 입력해주세요" style="height:48px;width:100%">
    <div id="linkOut"></div>
-   <div class="regbanner" style="cursor:pointer;margin-top:14px" onclick="void(0)"><span class="regic"><svg viewBox="0 0 24 24"><text x="12" y="15.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="currentColor">가+</text></svg></span><span><b>형태소 등록</b><br>잘 인식되지 않는 단어나 형태소를 등록하면 분석 결과에 더 정확하게 반영됩니다.</span><span style="margin-left:auto;color:var(--muted)">›</span></div>
+   <div class="regbanner" style="cursor:pointer;margin-top:14px" onclick="void(0)"><span class="regic"><svg viewBox="0 0 24 24"><text x="12" y="15.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="currentColor">가+</text></svg></span><span><b>형태소 등록</b><br>잘 인식되지 않는 단어나 형태소를 등록하면 인식률이 높아집니다.</span><span style="margin-left:auto;color:var(--muted)">›</span></div>
    <button class="btn" style="height:48px;margin-top:10px;width:100%">분석하기</button>
    </div>`},
  exposureLog:{body:`<div class="plain"><div class="labelrow"><label class="flabel">키워드</label><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#c9c9c9"/><path d="M12 11v5M12 7.8h.01" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="ic" style="margin-left:auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" onclick="copyVal('expLogKw')"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></div>
@@ -1878,21 +1885,21 @@ PAGES.blog=function(){
   main.innerHTML=head('블로그 분석','')+
   `<div style="position:relative;margin-bottom:14px"><div class="card" id="promoCard" style="position:relative;min-height:198px;padding:0;overflow:hidden;margin-bottom:0;width:calc(100% - 18px)">
      <div style="display:flex;gap:0;align-items:stretch">
-       <div style="flex:1;padding:22px 0 0 22px"><div class="small" id="promoKicker" style="font-size:12px;font-weight:600;margin-bottom:6px">봄결랩 · AI 글 생성</div><b id="promoTitle" style="font-size:19px;line-height:1.4">내 사진과 말투로<br>완성하는 AI 글쓰기</b>
-         <p class="small" id="promoDesc" style="margin:8px 0 0;font-size:13px">올린 사진과 준비한 정보로 에디터에 바로 씁니다.</p></div>
+       <div style="flex:1;padding:22px 0 0 22px"><div class="small" id="promoKicker" style="font-size:12px;font-weight:600;margin-bottom:6px"></div><b id="promoTitle" style="font-size:19px;line-height:1.4">늑대플·AI 글 생성</b>
+         <p class="small" id="promoDesc" style="margin:8px 0 0;font-size:13px">내 사진과 말투로 완성하는 AI 글쓰기</p></div>
        <div style="background:#f8f8f8;display:flex;align-items:center;padding:18px"><svg viewBox="0 0 120 90" style="width:120px;height:90px;flex:0 0 auto"><rect x="8" y="14" width="72" height="56" rx="8" fill="#fde8ee"/><circle cx="92" cy="30" r="16" fill="#f3c5cf"/><path d="M20 58c10-14 20-20 30-20s18 8 26 20" fill="none" stroke="#df8aa6" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="30" r="6" fill="#df8aa6"/></svg></div>
      </div>
      <div style="display:flex;align-items:center;gap:10px;padding:14px 22px 18px">
-       <a href="#" id="promoBtn" onclick="return false" style="font-size:13px;font-weight:600">자세히 보기 &gt;</a><span class="small" id="promoCnt" style="margin-left:auto">1/6</span>
+       <a href="#" id="promoBtn" onclick="return false" style="font-size:13px;font-weight:600">자세히 보기</a><span class="small" id="promoCnt" style="margin-left:auto">1/6</span>
        <button class="x" style="border:0;background:none;cursor:pointer;color:var(--muted);font-size:14px" onclick="document.getElementById('promoCard').remove()">✕</button>
      </div>
    </div><div style="position:absolute;right:0;top:14px;bottom:14px;width:10px;background:#f8f8f8;border:1px solid var(--line);border-radius:8px"></div><button class="promoarrow" style="left:-14px" aria-label="이전" onclick="window._promoNav&&window._promoNav(-1)">‹</button><button class="promoarrow" style="right:2px" aria-label="다음" onclick="window._promoNav&&window._promoNav(1)">›</button></div><div style="display:flex;justify-content:flex-end;margin:8px 0 12px"><a href="#" onclick="go('autoLab');return false" style="font-size:13px;font-weight:600">실험실 전체 보기 →</a></div>
    <div class="shortcut">
-     <div class="sc" onclick="go('community')"><span class="ill"><span style="width:48px;height:48px;border-radius:12px;background:#fde8e8;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#e0527a" stroke-width="1.8" style="width:27px;height:27px">${ICONS.speech}</svg></span></span>커뮤니티 게시판<span class="scdesc">블로거들과 질문·노하우 나누기</span><span class="sclink">바로가기 &gt;</span></div>
-     <div class="sc" onclick="go('blogStats')"><span class="ill"><span style="width:48px;height:48px;border-radius:12px;background:#fff3d6;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#d99a16" stroke-width="1.8" style="width:27px;height:27px">${ICONS.chart}</svg></span></span>블로그 통계<span class="scdesc">랭킹·누락·신규 인플루언서 현황 보기</span><span class="sclink">바로가기 &gt;</span></div>
-     <div class="sc" onclick="go('blogLogic')"><span class="ill"><span style="width:48px;height:48px;border-radius:12px;background:#e3f6ec;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#009a5d" stroke-width="1.8" style="width:27px;height:27px">${ICONS.bulb}</svg></span></span>블로그 로직<span class="scdesc">지수·누락·노출 기준 이해하기</span><span class="sclink">바로가기 &gt;</span></div>
+     <div class="sc" onclick="go('community')"><span class="ill"><span style="width:48px;height:48px;border-radius:12px;background:#fde8e8;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#e0527a" stroke-width="1.8" style="width:27px;height:27px">${ICONS.speech}</svg></span></span>커뮤니티</div>
+     <div class="sc" onclick="go('blogStats')"><span class="ill"><span style="width:48px;height:48px;border-radius:12px;background:#fff3d6;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#d99a16" stroke-width="1.8" style="width:27px;height:27px">${ICONS.chart}</svg></span></span>통계</div>
+     <div class="sc" onclick="go('blogLogic')"><span class="ill"><span style="width:48px;height:48px;border-radius:12px;background:#e3f6ec;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#009a5d" stroke-width="1.8" style="width:27px;height:27px">${ICONS.bulb}</svg></span></span>로직</div>
    </div>
-   <div class="plain" style="margin-top:20px">
+   <div class="plain" style="margin-top:8px;margin-bottom:8px">
      <div class="labelrow"><label class="flabel">블로그 ID</label>${INFO_IC}${copyIcNear('blogId')}<button class="ghost" style="height:36px;margin-left:auto;font-size:13px">30개 · 1페이지 ⌄</button></div>
      <input type="text" id="blogId" placeholder="분석할 네이버 블로그 ID를 입력해주세요" style="height:48px">
      <button class="btn" style="height:48px;margin-top:10px" onclick="blogRun()">분석하기</button>
@@ -1905,9 +1912,9 @@ PAGES.blog=function(){
      <div style="text-align:left;margin-top:14px"><a href="#" onclick="return false" style="font-size:13px;font-weight:800;color:var(--accent)">결과 읽는 법 →</a></div>
    </div>
    <div id="blogOut"></div>`;
-  const slides=[['내 사진과 말투로<br>완성하는 AI 글쓰기','올린 사진과 준비한 정보로 에디터에 바로 씁니다.','자세히 보기 >','봄결랩 · AI 글 생성'],['품앗이 현황','이웃 품앗이 참여 현황을 한눈에 확인합니다.','자세히 보기 >','봄결랩 · 품앗이'],['키워드 분석','검색량과 발행량을 한 번에 확인합니다.','자세히 보기 >','봄결랩 · 키워드 분석'],['포스팅 통합 분석','제목·본문·이미지를 진단합니다.','자세히 보기 >','봄결랩 · 포스팅 분석'],['블루오션 키워드','검색량 대비 문서가 적은 키워드를 찾습니다.','자세히 보기 >','봄결랩 · 블루오션'],['숏폼 제작','짧은 영상 콘텐츠 제작을 도와드립니다.','자세히 보기 >','봄결랩 · 숏폼']];
+  const slides=[['늑대플·AI 글 생성','내 사진과 말투로 완성하는 AI 글쓰기','자세히 보기',''],['품앗이','인플루언서가 내 새 글마다 댓글을 남기는 품앗이','현황 보기',''],['서이추','키워드로 잠재 이웃을 찾아 서로이웃 신청까지','사용법 보기',''],['인플 맞팬','인플루언서라면, 맞팬 관리를 한 창에서','사용법 보기',''],['클립 관리','클립 팔로우 파도타기부터 맞팔 정리까지','사용법 보기',''],['숏폼 생성','블로그 글 한 편을 세로 숏폼 영상으로','사용법 보기','']];
   let pi=0;
-  const promoShow=()=>{const t=document.getElementById('promoTitle');if(!t)return false;t.innerHTML=slides[pi][0];document.getElementById('promoDesc').textContent=slides[pi][1];document.getElementById('promoCnt').textContent=(pi+1)+'/6';document.getElementById('promoBtn').textContent=slides[pi][2];document.getElementById('promoKicker').textContent=slides[pi][3]||'봄결랩 · AI 글 생성';return true};
+  const promoShow=()=>{const t=document.getElementById('promoTitle');if(!t)return false;t.innerHTML=slides[pi][0];document.getElementById('promoDesc').textContent=slides[pi][1];document.getElementById('promoCnt').textContent=(pi+1)+'/6';document.getElementById('promoBtn').textContent=slides[pi][2];document.getElementById('promoKicker').textContent=slides[pi][3]||'';return true};
   const promoAuto=()=>{if(window._promoTimer)clearInterval(window._promoTimer);window._promoTimer=setInterval(()=>{pi=(pi+1)%slides.length;if(!promoShow()){clearInterval(window._promoTimer);window._promoTimer=null}},3500)};
   window._promoNav=function(d){pi=(pi+d+slides.length)%slides.length;promoShow();promoAuto()};
   promoAuto();
@@ -1919,7 +1926,7 @@ PAGES.keyword=function(){
   `<div class="plain">
      <div class="labelrow"><label class="flabel">키워드 입력</label><span style="margin-left:auto;display:flex;align-items:center;gap:6px"><button class="histlink" style="margin:0">분석 내역</button>${copyIcNear('kw')}</span></div>
      <input type="text" id="kw" placeholder="키워드를 입력해주세요" style="height:48px" onkeydown="if(event.key==='Enter')keywordRun()">
-     <button class="btn" style="height:48px;margin-top:10px" onclick="keywordRun()">분석하기</button>
+     <button class="btn" style="height:48px;margin-top:24px" onclick="keywordRun()">분석하기</button>
    </div><div id="kwOut"></div>`;
 };
 
@@ -2380,7 +2387,121 @@ PAGES.autocomplete=function(){
   main.insertAdjacentHTML('afterbegin','<div class="note">자동완성 색인 분석은 Premium 이용권에서 쓸 수 있습니다.</div>');
 };
 
-go(location.hash.replace('#','')||'blog');
+/* ===== 54차 대조 반영 ===== */
+const _style54=document.createElement('style');
+_style54.textContent=`
+.hamburger{display:none;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink);padding:6px;line-height:1}
+.navbackdrop{display:none}
+@media(min-width:769px) and (max-width:900px){
+  .hamburger{display:block}
+  .sidebar{display:flex!important;position:fixed!important;left:0;top:0;z-index:60;height:100vh;width:258px;flex-basis:258px;transform:translateX(-105%);transition:transform .2s;box-shadow:8px 0 24px rgba(0,0,0,.12)}
+  .sidebar.open{transform:none}
+  .navbackdrop.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:55}
+  .content{width:100%}
+}
+@media(max-width:768px){.hamburger{display:none}}
+main[data-page="blog"] .shortcut .sc{height:88px}
+main[data-page="blog"] .shortcut{margin-bottom:8px}
+.modal54{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal54 .box{background:#fff;border-radius:14px;padding:24px;width:100%;max-width:400px;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+`;
+document.head.appendChild(_style54);
+function modal54(html){closeModal54();const d=document.createElement('div');d.className='modal54';d.id='modal54';d.innerHTML=`<div class="box">${html}</div>`;d.onclick=e=>{if(e.target===d)closeModal54()};document.body.appendChild(d)}
+function closeModal54(){document.getElementById('modal54')?.remove()}
+window.showPremium=function(name){
+  modal54(`<h3 style="margin:0 0 4px;font-size:18px">${esc(name)}</h3>
+  <p style="margin:0 0 10px;font-weight:700;color:var(--accent)">Premium 전용 기능</p>
+  <p class="small" style="font-size:14px;line-height:1.6">Premium 이용권으로 ${esc(name)} 기능을 이용할 수 있습니다.</p>
+  <div style="display:flex;gap:8px;margin-top:18px"><button class="btn" style="flex:1;height:44px" onclick="closeModal54()">Premium 알아보기</button>
+  <button class="ghost" style="flex:1;height:44px" onclick="closeModal54()">닫기</button></div>`);
+};
+window.openGuideSearch=function(){
+  modal54(`<h3 style="margin:0 0 14px;font-size:18px">가이드 검색</h3>
+  <input type="text" id="guideQ" placeholder="가이드 검색" style="height:48px;width:100%" oninput="document.getElementById('guideOut').textContent=this.value.trim()?'—':''">
+  <p class="small" id="guideOut" style="margin-top:12px"></p>
+  <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="ghost" style="height:40px;padding:0 18px" onclick="closeModal54()">닫기</button></div>`);
+  setTimeout(()=>document.getElementById('guideQ')?.focus(),50);
+};
+/* 블로그 노출 성과 (원본 화면) */
+PAGES.exposure=function(){
+  main.innerHTML=head('블로그 노출 성과','')+
+  `<div class="plain">
+     <div class="labelrow"><label class="flabel">블로그 ID</label></div>
+     <input type="text" id="expId" placeholder="네이버 블로그 ID 또는 주소를 입력하세요..." style="height:48px">
+     <button class="btn" style="height:48px;margin-top:10px" onclick="void(0)">분석하기</button>
+   </div>
+   <div class="card"><h3 style="margin-top:0">분석 결과</h3>
+     <div class="utabs">${['전체','노출','누락','순위권','홈판'].map((t,i)=>`<button class="${i===0?'on':''}" onclick="segBtn(this)">${t}</button>`).join('')}</div>
+     <table><tr><th>제목</th><th>작성일</th><th>조회수</th><th>공감수</th><th>댓글수</th><th>노출 키워드</th><th>노출 순위</th><th>상태</th></tr>
+     <tr><td colspan="8" class="small">결과가 없습니다.</td></tr></table>
+     <p class="small" style="margin-top:12px">블로그 ID를 입력한 뒤 분석하기 버튼을 누르면, 내 블로그 글들의 노출 성과가 여기에 표시됩니다.</p>
+   </div>`;
+};
+/* 커뮤니티 */
+PAGES.community=function(){
+  main.innerHTML=head('커뮤니티','')+
+  `<div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap">
+     <div><h2 style="margin:0 0 4px;font-size:22px">네이버 블로거 커뮤니티</h2>
+     <p class="small" style="margin:0">블로그 운영 질문과 정보를 나누는 공간입니다.</p></div>
+     <button class="btn" style="margin-left:auto;height:42px;padding:0 20px">글쓰기</button>
+   </div>
+   <div style="display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;margin-top:18px" class="commgrid">
+     <div>
+       <div class="utabs">${['최신글','인기글','공지사항'].map((t,i)=>`<button class="${i===0?'on':''}" onclick="segBtn(this)">${t}</button>`).join('')}</div>
+       <div class="row" style="flex-wrap:wrap;gap:8px">
+         <div class="searchwrap" style="flex:1 1 220px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="제목, 내용, 태그 검색" style="height:44px"></div>
+         <button class="ghost" style="height:44px;padding:0 16px">검색</button>
+         <select style="height:44px">${['최신순','조회순','공감순','댓글순'].map(o=>`<option>${o}</option>`).join('')}</select>
+       </div>
+       <div style="display:flex;flex-wrap:wrap;margin-top:10px">${['전체','질문','정보','후기','자유','공지'].map((c,i)=>`<span class="chip whitechip${i===0?' on':''}" onclick="this.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===this))">${c}</span>`).join('')}</div>
+       <div class="card" style="margin-top:12px"><p class="small">—</p></div>
+       <div style="text-align:center;margin-top:12px"><button class="ghost" style="height:42px;padding:0 24px">더 보기</button></div>
+     </div>
+     <aside>
+       <div class="card" style="margin-top:0"><h3 style="margin-top:0">인기글 TOP 5</h3><p class="small">—</p></div>
+       <div class="card"><h3 style="margin-top:0">인기 태그</h3><p class="small">—</p></div>
+       <div class="card"><h3 style="margin-top:0">최근 댓글</h3><p class="small">—</p></div>
+     </aside>
+   </div>
+   <style>@media(max-width:768px){.commgrid{grid-template-columns:1fr!important}}</style>`;
+};
+/* 블로그 통계 */
+PAGES.blogStats=function(){
+  main.innerHTML=head('블로그 통계','')+
+  `<div class="stat4">${['통계','커뮤니티','로직'].map(t=>`<div class="stat grayfill"><div class="k">${t}</div><div class="v">—</div></div>`).join('')}</div>
+   <div class="card"><table><tr><th>블로그 통계</th></tr><tr><td class="small">—</td></tr></table></div>`;
+};
+/* 자동화 실험실 */
+PAGES.autoLab=function(){
+  const cards=[['늑대플·AI 글 생성','내 사진과 말투로 완성하는 AI 글쓰기','자세히 보기'],
+   ['품앗이','인플루언서가 내 새 글마다 댓글을 남기는 품앗이','현황 보기'],
+   ['서이추','키워드로 잠재 이웃을 찾아 서로이웃 신청까지','사용법 보기'],
+   ['인플 맞팬','인플루언서라면, 맞팬 관리를 한 창에서','사용법 보기'],
+   ['클립 관리','클립 팔로우 파도타기부터 맞팔 정리까지','사용법 보기'],
+   ['숏폼 생성','블로그 글 한 편을 세로 숏폼 영상으로','사용법 보기']];
+  main.innerHTML=head('자동화 실험실','')+
+  `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px">${cards.map(([t,d,b])=>`<div class="card" style="margin:0"><h3>${t}</h3><p class="small">${d}</p><button class="ghost" style="margin-top:10px">${b}</button></div>`).join('')}</div>`;
+};
+/* 홈 */
+PAGES.home=function(){
+  main.innerHTML=head('네이버 블로그 지수 조회·분석','')+
+  `<div class="plain">
+     <h2 style="margin:0 0 16px;font-size:24px">네이버 블로그 지수 조회·분석</h2>
+     <div class="labelrow"><label class="flabel">블로그 ID</label></div>
+     <input type="text" id="homeBlogId" placeholder="분석할 네이버 블로그 ID를 입력해주세요" style="height:48px" onkeydown="if(event.key==='Enter')homeRun()">
+     <button class="btn" style="height:48px;margin-top:10px" onclick="homeRun()">분석하기</button>
+     <p class="small" style="margin-top:10px">매일 3회 이용할 수 있습니다</p>
+   </div>
+   <div class="card"><div style="display:flex;align-items:center"><h3 style="margin:0">업데이트</h3>
+   <a href="#" onclick="return false" style="margin-left:auto;font-size:13px;font-weight:600">전체보기</a></div>
+   <p class="small" style="margin-top:12px">—</p></div>`;
+};
+function homeRun(){const v=document.getElementById('homeBlogId').value.trim();go('blog');if(v)setTimeout(()=>{const el=document.getElementById('blogId');if(el){el.value=v;blogRun()}},50)}
+/* 해시 별칭 */
+PAGES.keywordExposure=PAGES.exposure;
+PAGES.keywordConnection=function(){PAGES.stub('linkAnalysis')};
+
+go(location.hash.replace('#','')||'home');
 </script>
 </body>
 </html>
