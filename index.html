@@ -6046,5 +6046,286 @@ fix71(main.dataset.page||'blog');
 })();
 </script>
 
+<!-- 72차 수정 레이어 -->
+<style>
+/* 72차 */
+.promo69peek{color:transparent!important;overflow:hidden!important}
+.tabs72{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs72 button{height:40px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer;font-weight:600}
+.tabs72 button.on{background:var(--pink);border-color:var(--pink)}
+.grid72{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.grid72 .card{margin:0}
+.chips72{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.chips72 span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:#fff;font-size:13px;text-decoration:none!important}
+.footer72{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--secondary)}
+.footer72 a{color:var(--secondary);text-decoration:none;cursor:pointer}
+main[data-page="community"] .tabs71 button,main[data-page="community"] .tabs72 button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:0 4px}
+main[data-page="community"] .tabs71 button.on,main[data-page="community"] .tabs72 button.on{border-bottom-color:var(--accent);background:none}
+main[data-page="blog"] .pop69 button,main[data-page="blog"] .range72 button{width:auto!important;display:inline-flex!important}
+@media(max-width:820px){.grid72{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+function txt72(from,to,root){const w=document.createTreeWalker(root||main,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.nodeValue.includes(from))n.nodeValue=n.nodeValue.split(from).join(to);}}
+function leaf72(s){main.querySelectorAll('p,div,span,li,a,button').forEach(el=>{if(el.children.length===0&&el.textContent.includes(s))el.remove();});}
+function ensure72(text,html){if(!main.textContent.includes(text))main.insertAdjacentHTML('beforeend',html);}
+function dedupText72(root){
+  const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){let v=n.nodeValue;
+    v=v.replace(/(커뮤니티 게시판)(\s*게시판)+/g,'$1')
+       .replace(/(커뮤니티)(\s*게시판){2,}/g,'커뮤니티 게시판')
+       .replace(/(블로그\s+){2,}통계/g,'블로그 통계')
+       .replace(/(블로그\s+){2,}로직/g,'블로그 로직')
+       .replace(/(블로그 통계)(\s*통계)+/g,'$1')
+       .replace(/(블로그 로직)(\s*로직)+/g,'$1');
+    if(v!==n.nodeValue)n.nodeValue=v;}
+}
+function chrome72(){
+  dedupText72(main);
+  document.querySelectorAll('.presence').forEach(p=>{
+    const h=p.innerHTML.replace(/(\d+)명 접속/,'$1 명 접속');
+    if(h!==p.innerHTML)p.innerHTML=h;});
+  /* 하단 이용권 링크·한줄톡 배지 제거 */
+  document.querySelectorAll('.sidebar a,.sidebar div,.sidebar span').forEach(el=>{
+    if(el.children.length===0&&el.textContent.trim()==='이용권')el.remove();});
+  document.querySelectorAll('body *').forEach(el=>{
+    if(el.children.length===0&&el.textContent.trim()==='10'&&
+       el.parentElement&&/한줄톡|한 줄/.test(el.parentElement.textContent))el.remove();});
+  /* 프로필 라벨·순서·이용권 관리 연결 */
+  const m=document.getElementById('pmenu');
+  if(m&&(/현재 이용권|남은 기간/.test(m.textContent)||!m.dataset.p72)){
+    m.dataset.p72='1';
+    m.innerHTML='<div class="plan-sub">구글 로그인</div>'
+    +'<div class="plan-name">Basic 월 구독 중</div>'
+    +'<div>구독 기간 —</div><div>다음 결제일 —</div>'
+    +'<button style="width:100%;height:38px;border:0;border-radius:8px;background:#ffe14d;color:#5c4a00;font-weight:700;cursor:pointer;margin:6px 0">구독자 대화방 입장</button>'
+    +'<div style="cursor:pointer" onclick="go(\'payment\')">이용권 관리</div>'
+    +'<div>내 정보 수정</div><div>로그아웃</div>';}
+  if(m)m.querySelectorAll('div').forEach(d=>{
+    if(d.textContent.trim()==='이용권 관리')d.setAttribute('onclick',"go('payment')");});
+  txt72('새로운 알림이 없습니다.','새로운 알림이 없습니다',document.body);
+}
+/* 잠금: 경쟁 포스팅만 원문 확보, 나머지는 지어내지 않고 — */
+const LOCK72={
+'경쟁 포스팅 분석':['Premium','같은 키워드로 노출되는 경쟁 글을 내 글과 나란히 비교해, 무엇이 다른지 찾아냅니다.',['노출된 경쟁 글의 키워드 추출','내 글 대비 부족한 요소 비교','경쟁 글 대비 보완점 도출']],
+'홈판 분석':['Premium','—',['주제별 제목','노출 비중','오르기까지 걸린 시간']]};
+window.showPremium=function(name){
+  document.querySelectorAll('.pop69,.pop68').forEach(p=>p.remove());
+  const pm=document.getElementById('pmenu');if(pm)pm.classList.remove('open');
+  const d=LOCK72[name]||['Premium','—',['—','—','—']];
+  const last=name.charCodeAt(name.length-1);
+  const particle=(last>=0xAC00&&last<=0xD7A3&&(last-0xAC00)%28!==0)?'은':'는';
+  const left=name==='홈판 분석'
+    ?'<button style="flex:1;height:46px;border:0;border-radius:8px;background:#eee;color:var(--ink);font-weight:600;cursor:pointer" onclick="closeModal54()">취소</button>'
+    :'<button style="flex:1;height:46px;border:0;border-radius:8px;background:#eee;color:var(--ink);font-weight:600;cursor:pointer" onclick="closeModal54();go(\'guide\')">가이드 보기</button>';
+  modal54('<div style="position:relative;width:380px;max-width:92vw">'
+  +'<button aria-label="닫기" style="position:absolute;right:0;top:0;border:0;background:none;font-size:18px;cursor:pointer;color:var(--secondary)" onclick="closeModal54()">×</button>'
+  +'<h3 style="margin:0 24px 6px 0;font-size:20px">이용권 업그레이드</h3>'
+  +'<p style="font-size:14px;line-height:1.6;margin:0"><b>'+esc(name)+'</b>'+particle+' <b>'+d[0]+'</b> 이용권에서 쓸 수 있습니다.</p>'
+  +'<p class="small" style="font-size:14px;line-height:1.6">'+esc(d[1])+'</p>'
+  +'<ul style="list-style:none;padding:0;margin:10px 0">'+d[2].map(b=>'<li style="font-size:14px;line-height:1.7">· '+esc(b)+'</li>').join('')+'</ul>'
+  +'<p class="small" style="font-size:14px">이용권을 업그레이드하면 바로 사용할 수 있습니다.</p>'
+  +'<div style="display:flex;gap:8px;margin-top:18px">'+left
+  +'<button class="btn" style="flex:1;height:46px" onclick="closeModal54();go(\'home\')">이용권 보기</button></div></div>');
+  document.querySelectorAll('.modal54,.modalbg,.overlay').forEach(el=>{
+    el.style.background='rgba(0,0,0,.55)';el.style.backdropFilter='none';});
+};
+/* 캐러셀 순서·제목·버튼 한 줄 */
+const SLIDES72=[
+['늑대플 · AI 글쓰기','블로그 글 한 편을 사진 몇 장으로','올린 사진과 준비한 정보로 에디터에 바로 씁니다.','자세히 보기 >'],
+['늑대플 · 품앗이','인플루언서가 내 새글마다 댓글을 남기는 품앗이','—','현황 보기 >'],
+['늑대플 · 서이추','키워드로 잠재 이웃을 찾아 서로이웃 신청까지','공감한 블로거에게 인사말을 담아 하루 100건까지 신청합니다.','사용법 보기 >'],
+['늑대플 · 인플 맞팬','인플루언서라면, 맞팬 관리를 한 창에서','상대만 팬 한 인플루언서에게 한 번에 맞팬합니다.','사용법 보기 >'],
+['늑대플 · 클립 관리','클립 팔로우 파도타기부터 맞팔 정리까지','팔로우 파도타기, 맞팔 정리, 엑셀 저장까지.','사용법 보기 >'],
+['늑대플 · 숏폼 생성','블로그 글 한 편을 세로 숏폼 영상으로','—','사용법 보기 >']];
+let pi72=0;
+function promo72(){const card=document.getElementById('promoCard');if(!card)return;
+  ['_promoTimer','_promo68Timer','_promo69Timer','_promo71Timer'].forEach(k=>{
+    if(window[k]){clearInterval(window[k]);window[k]=null;}});
+  if(card.dataset.p72===String(pi72))return;card.dataset.p72=String(pi72);
+  const d=SLIDES72[pi72];
+  card.innerHTML='<div class="promo69peek" style="left:-44px"></div>'
+  +'<div class="promo69peek" style="right:-44px"></div>'
+  +'<button class="promo69arrow promo71arrow" style="left:12px" aria-label="이전" onclick="promoNav72(-1)">‹</button>'
+  +'<button class="promo69arrow promo71arrow" style="right:12px" aria-label="다음" onclick="promoNav72(1)">›</button>'
+  +'<div style="display:flex;gap:20px;align-items:center;padding:24px 56px 48px;text-align:left">'
+  +'<div style="flex:1;min-width:0"><div class="small" style="font-size:12px;font-weight:600;margin-bottom:6px">'+esc(d[0])+'</div>'
+  +'<b style="font-size:19px;font-weight:700;line-height:1.4;display:block">'+esc(d[1])+'</b>'
+  +'<p class="small" style="margin:8px 0 14px;font-size:14px;line-height:1.6">'+esc(d[2])+'</p>'
+  +'<a href="#" onclick="return false" style="font-size:13px;font-weight:600">'+esc(d[3])+'</a></div>'
+  +'<div style="flex:0 0 auto"><svg viewBox="0 0 120 90" style="width:140px;height:105px"><rect x="8" y="14" width="72" height="56" rx="8" fill="#fde8ee"/><circle cx="92" cy="30" r="16" fill="#f3c5cf"/><path d="M20 58c10-14 20-20 30-20s18 8 26 20" fill="none" stroke="#df8aa6" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="30" r="6" fill="#df8aa6"/></svg></div></div>'
+  +'<div class="promo71cnt"><span>'+(pi72+1)+' / 6</span>'
+  +'<button aria-label="닫기" style="border:0;background:none;cursor:pointer;color:var(--muted);font-size:14px;padding:0" onclick="document.getElementById(\'promoCard\').remove()">×</button></div>';
+  if(window._promo72Timer)clearInterval(window._promo72Timer);
+  window._promo72Timer=setInterval(()=>{if(!document.getElementById('promoCard')){
+    clearInterval(window._promo72Timer);return;}pi72=(pi72+1)%6;promo72();},3500);}
+window.promoNav72=function(dir){pi72=(pi72+dir+6)%6;promo72();};
+function footer72(){return '<div class="footer72"><a onclick="return false">이용약관</a>'
+  +'<a onclick="return false">개인정보처리방침</a><a onclick="return false">사업자정보 확인</a></div>';}
+function render72(id){
+  if(main.dataset.p72page===id&&main.querySelector('[data-p72]'))return;
+  const mark='data-p72="1" data-p71="1" data-p70="1" data-p69="1"';
+  if(id==='payment'){
+    main.innerHTML='<h2 style="margin-top:0" '+mark+'>이용권 관리</h2>'
+    +'<div class="card"><h3 style="margin-top:0">현재 구독</h3><p class="small">Basic 월 구독 중</p>'
+    +'<p class="small">구독 기간 — · 다음 결제일 —</p></div>'
+    +'<div class="card"><h3 style="margin-top:0">결제수단</h3><p class="small">—</p></div>'
+    +'<div class="card"><h3 style="margin-top:0">결제내역</h3>'
+    +'<table><thead><tr><th>결제일</th><th>상품</th><th>금액</th><th>상태</th><th>영수증</th></tr></thead>'
+    +'<tbody><tr><td colspan="5">결제 내역이 없습니다.</td></tr></tbody></table></div>'+footer72();}
+  else if(id==='home'){
+    main.innerHTML='<h2 style="margin-top:0" '+mark+'>이용권 구매</h2>'
+    +'<div class="tabs72">'+['월간 구독','연간 구독','기간권','AI 토큰 충전팩'].map((t,i)=>
+      '<button class="'+(i===0?'on':'')+'" onclick="this.parentElement.querySelectorAll(\'button\').forEach(b=>b.classList.remove(\'on\'));this.classList.add(\'on\')">'+t+'</button>').join('')+'</div>'
+    +'<div class="grid72">'+['Free','Basic 월간 구독','Premium 월간 구독'].map(p=>
+      '<div class="card"><h3 style="margin-top:0">'+p+(p.startsWith('Basic')?' <span class="badge beta">현재 구독 중</span>':'')+'</h3>'
+      +'<p class="small">가격 —</p><p class="small">기간 —</p><h4>기능 목록</h4><p class="small">—</p>'
+      +'<p class="small">동시접속인원 —</p>'
+      +'<button class="ghost" style="height:42px;width:100%" disabled>—</button></div>').join('')+'</div>'
+    +'<div class="card"><h3 style="margin-top:0">Enterprise</h3><p class="small">—</p></div>'
+    +'<div class="card"><h3 style="margin-top:0">계좌이체(세금계산서) 결제가 필요하신가요?</h3><p class="small">—</p></div>'
+    +'<div class="card"><h3 style="margin-top:0">AI 토큰 충전팩</h3><p class="small">—</p></div>'
+    +'<div class="card"><h3 style="margin-top:0">기능 비교</h3>'
+    +'<table><thead><tr><th>서비스</th><th>Free</th><th>Basic</th><th>Premium</th></tr></thead>'
+    +'<tbody><tr><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>'+footer72();}
+  else if(id==='guide'||id==='allFeatures'){
+    const feats=['블로그 분석','순위 분석','포스팅 분석','키워드 분석','AI 메이트','인플루언서','AI 서비스','확장기능'];
+    main.innerHTML='<h2 style="margin-top:0" '+mark+'>블라이 가이드</h2>'
+    +'<p style="font-size:18px;font-weight:700;margin:0">블로그 분석, 여기서 시작하세요</p>'
+    +'<p class="small">지수 조회부터 키워드·순위·AI 글쓰기까지, 기능별로 하나씩 따라 해보는 사용법 모음입니다.</p>'
+    +'<input type="text" placeholder="궁금한 기능을 검색해보세요 (예: 누락, 순위, 키워드)" style="height:44px;width:100%">'
+    +'<p class="small" style="margin:14px 0 0">자주 찾는 단어:</p>'
+    +'<div class="chips72">'+['누락','신최적','포화도','블라이 랭킹','키챌'].map(s=>'<span>'+s+'</span>').join('')+'</div>'
+    +'<div class="card"><h3 style="margin-top:0">처음이라면 이 순서로</h3><p class="small">—</p></div>'
+    +'<div class="card" id="map"><h3 style="margin-top:0">기능 지도 — 전체 기능 한눈에</h3>'
+    +'<div class="chips72">'+feats.map(s=>'<span>'+s+'</span>').join('')+'</div></div>'
+    +feats.map((s,i)=>'<div class="card"><h3 style="margin-top:0">Feature'+(i+1)+' · '+s+'</h3><p class="small">—</p></div>').join('')
+    +'<div class="card"><h3 style="margin-top:0">자주 막히는 상황</h3><p class="small">—</p></div>'
+    +'<div class="card"><h3 style="margin-top:0">함께 보면 좋은 안내</h3><p class="small">—</p></div>'+footer72();
+    if(id==='allFeatures'){const mp=document.getElementById('map');if(mp)mp.scrollIntoView();}}
+  else if(id==='community'){
+    main.innerHTML='<div '+mark+' style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;text-align:left">'
+    +'<div style="flex:1;min-width:240px"><h2 style="margin:0">네이버 블로거 커뮤니티</h2>'
+    +'<p class="small">블로그를 운영하며 겪는 문제를 서로 묻고 답하는 공간입니다.</p></div>'
+    +'<div class="card" style="margin:0;min-width:220px"><h3 style="margin-top:0">내 활동 정보</h3><p class="small">—</p></div></div>'
+    +'<div class="tabs72">'+['정보·질문','서이추','업데이트','후기','공지'].map((t,i)=>
+      '<button class="'+(i===0?'on':'')+'" onclick="this.parentElement.querySelectorAll(\'button\').forEach(b=>b.classList.remove(\'on\'));this.classList.add(\'on\')">'+t+'</button>').join('')+'</div>'
+    +'<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">'
+    +'<button class="ghost" style="height:44px">태그 ▾</button>'
+    +'<button class="ghost" style="height:44px">최근글</button>'
+    +'<label class="small" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox">내 글</label>'
+    +'<input type="text" placeholder="제목·내용·작성자 검색" style="height:44px;flex:1;min-width:200px">'
+    +'<button class="ghost" style="height:44px">검색</button>'
+    +'<button class="btn" style="height:44px;padding:0 16px">새 글 작성</button></div>'
+    +'<div class="card"><p class="small" style="margin:0">—</p></div>'
+    +'<p><a href="#" onclick="return false" style="font-size:13px;font-weight:600">지난 글 모아보기 109개</a></p>';}
+  else return;
+  main.dataset.p72page=id;main.dataset.p71page=id;main.dataset.p70page=id;main.dataset.p69page=id;
+  main.dataset.guide68='1';main.dataset.logic68='1';
+}
+function fix72(id){
+  try{chrome72();}catch(e){}
+  try{
+  if(id==='blog'){promo72();leaf72('분석 혼잡');
+    main.querySelectorAll('.shortcut .sc').forEach(sc=>{
+      if(!sc.textContent.includes('바로가기'))
+        sc.insertAdjacentHTML('beforeend','<p style="margin:8px 0 0"><a href="#" onclick="return false" style="font-size:13px;font-weight:600">바로가기 &gt;</a></p>');});
+    if(![...main.querySelectorAll('button')].some(b=>b.textContent.trim()==='복사')){
+      const btn=[...main.querySelectorAll('button')].find(b=>b.textContent.trim()==='분석하기');
+      if(btn)btn.insertAdjacentHTML('afterend',' <button class="ghost" style="height:44px;padding:0 14px" onclick="return false">복사</button>');}
+    main.querySelectorAll('.pop69,.range72').forEach(p=>{
+      p.querySelectorAll('button').forEach(b=>{b.style.width='auto';b.style.display='inline-flex';});});}
+  if(id==='exposure'){
+    txt72('다시 써볼 글 7개','다시 써볼 글 8개');
+    leaf72('노출 성과 히스토리');
+    main.querySelectorAll('button').forEach(b=>{
+      if(b.textContent.trim()==='모두 보기'){b.className='';b.style.background='none';
+        b.style.border='0';b.style.cursor='pointer';b.style.fontWeight='600';}});
+    main.querySelectorAll('.repgrid,.exprow').forEach(g=>{
+      g.style.gridTemplateColumns='1fr';});
+    ensure72('12/10 통합검색 블로그 자리 축소',
+      '<p class="small">12/10 통합검색 블로그 자리 축소</p>');
+    if(![...main.querySelectorAll('input')].some(i=>(i.placeholder||'').includes('키워드 검색')))
+      main.insertAdjacentHTML('beforeend','<p><input type="text" placeholder="키워드 검색" style="height:44px;width:260px;max-width:100%"></p>');}
+  if(id==='linkAnalysis'){main.querySelectorAll('.card').forEach(c=>{
+    if(c.textContent.includes('형태소 분석')){c.style.gridColumn='1 / -1';c.style.width='100%';
+      if(c.parentElement)c.parentElement.style.gridTemplateColumns='1fr';}});}
+  if(id==='blueOcean'){
+    main.querySelectorAll('select').forEach(s=>{
+      if(/회차/.test(s.textContent)||(s.previousElementSibling&&/회차/.test(s.previousElementSibling.textContent)))s.remove();});
+    leaf72('회차');
+    txt72('‹ 2 3 10 ›','‹ 1 2 3 10 ›');}
+  if(id==='searchArea'){
+    main.querySelectorAll('th').forEach(th=>{
+      if(th.textContent.includes('영역 순서'))th.style.textAlign='left';});
+    main.querySelectorAll('td,th,span').forEach(el=>{
+      const locks=(el.textContent.match(/🔒/g)||[]).length;
+      if(locks>1&&el.children.length===0)el.textContent=el.textContent.replace(/(🔒\s*){2,}/g,'🔒 ');});}
+  if(id==='highValue'){
+    main.style.overflowX='hidden';
+    main.querySelectorAll('th').forEach(th=>{th.textContent=th.textContent.replace(/[ⓘℹ]/g,'').trim();});
+    const hasData=[...main.querySelectorAll('td')].some(td=>/\d/.test(td.textContent)&&td.textContent.trim()!=='—');
+    if(hasData)main.querySelectorAll('.card,p,div').forEach(el=>{
+      if(el.children.length===0&&el.textContent.includes('조건에 맞는 키워드가 없습니다'))el.remove();});}
+  if(id==='post'){txt72('형태소0','형태소 0');
+    const card=[...main.querySelectorAll('.card')].find(c=>c.textContent.includes('글자 수 0자'));
+    const diag=[...main.querySelectorAll('h2,h3')].find(h=>h.textContent.includes('진단 결과'));
+    if(card&&diag&&(card.compareDocumentPosition(diag)&Node.DOCUMENT_POSITION_FOLLOWING))
+      diag.parentElement.insertBefore(card,diag.nextSibling);
+    main.querySelectorAll('button').forEach(b=>{
+      if(b.textContent.trim()==='형태소 0')b.className='ghost';});}
+  if(id==='mate'){
+    txt72('전체(—명)','전체 (—명)');txt72('전체(2,140명)','전체 (—명)');
+    leaf72('선정 기준 달(3·6·9·12월) 인용수 순');leaf72('비교할 메이트가 없습니다');
+    main.querySelectorAll('p,div').forEach(el=>{
+      if(el.children.length===0&&el.textContent.trim()==='…')el.remove();});
+    ensure72('2026년 12월 메이트',
+      '<p class="small">2026년 12월 메이트 —명 · 인용수가 많은 순</p>');
+    ensure72('주제 전체','<p class="small">주제 전체 (—명) · 정렬 전체 인용수</p>');}
+  if(id==='mateMonthly'){
+    txt72('메이트 명단이 매달 어떻게 갈리는지 신규·탈락·유지율로 추적합니다.',
+          '메이트 명단이 달마다 어떻게 바뀌는지, 새로 들어온 블로그와 빠진 블로그를 봅니다.');
+    main.querySelectorAll('textarea,input').forEach(t=>{
+      if(t.type!=='checkbox'){t.style.height='44px';t.style.maxWidth='320px';}});}
+  if(id==='challenge'){
+    leaf72('주제별 챌린지 키워드와 경쟁 현황을 확인합니다.');
+    leaf72('이번주 TOP3');leaf72('이번 주 TOP 3');
+    main.querySelectorAll('.card').forEach(c=>{
+      if(/챌린지 TOP ?3/.test(c.textContent)&&c.querySelector('h3'))c.remove();});
+    ensure72('챌린지 TOP 3','<p><span class="badge beta">챌린지 TOP 3</span> <span class="chips72"><span>여행</span></span></p><p class="small">블루오션 —</p>');
+    main.querySelectorAll('input,textarea').forEach(i=>{
+      i.style.height='44px';i.style.maxWidth='420px';});
+    main.querySelectorAll('table').forEach(tb=>{const ths=[...tb.querySelectorAll('th')];
+      ths.forEach(th=>{if(th.textContent.trim()==='Mobile')th.textContent='모바일';});
+      if(ths.length&&ths[0].textContent.trim()==='순위'&&ths.some(th=>th.textContent.trim()==='상태')){
+        ['키워드','검색량','PC','모바일','참여수','연관 챌린지'].slice(0,ths.length)
+          .forEach((h,i)=>{ths[i].textContent=h;});}});}
+  if(id==='homeTitle'){
+    txt72('최근 1일','최근1일');leaf72('전체 해제');}
+  if(id==='blogStats'||id==='blogLogic'){
+    main.querySelectorAll('.card').forEach(c=>{c.style.textAlign='left';});}
+  if(['payment','home','guide','allFeatures','community'].includes(id))render72(id);
+  dedupText72(main);
+  }catch(e){}
+}
+const _go72=window.go;
+window.go=function(id){
+  if(id==='ticket'||id==='billing')id='home';
+  if(id==='stats')id='blogStats';
+  if(id==='logic')id='blogLogic';
+  delete main.dataset.p72page;
+  _go72(id);
+  [250,1100,2900,4700,6500,8100].forEach(ms=>setTimeout(()=>{
+    if(main.dataset.page===id)try{fix72(id)}catch(e){}},ms));};
+if(!window._hash72){window._hash72=1;
+  window.addEventListener('hashchange',()=>{
+    const id=location.hash.replace('#','');
+    if(id==='payment'&&main.dataset.page!=='payment')go('payment');});}
+if(!window._chrome72){window._chrome72=1;
+  setInterval(()=>{try{chrome72()}catch(e){}},900);}
+fix72(main.dataset.page||'blog');
+})();
+</script>
+
 </body>
 </html>
