@@ -11655,7 +11655,7 @@ window.go=function(id){
   document.querySelectorAll('.pop69,.pop68').forEach(p=>p.remove());
   const pm=document.getElementById('pmenu');if(pm)pm.classList.remove('open');
   document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
-  _go87('keyword'); /* 이전 레이어 cur 상태 해제 */
+  _go87(id); /* 이전 레이어 상태 동기화: keyword로 보내면 해시가 바뀌어 hashchange가 화면을 덮음 */
   render87(id);window.scrollTo(0,0);return;}
  cur87='';document.body.classList.remove('wide87');
  _go87(id);
@@ -11674,8 +11674,8 @@ if(!window._watch87){window._watch87=1;
   }
  }catch(e){}},400);}
 const _h87=(location.hash||'').replace('#','');
-if(R87.includes(_h87)){_go87('keyword');render87(_h87);}
-else if(_h87==='ticket'){_go87('keyword');render87('billing');}
+if(R87.includes(_h87)){_go87(_h87);render87(_h87);}
+else if(_h87==='ticket'){_go87('billing');render87('billing');}
 else fix87((main.dataset.page||'blog').replace(/_8[0-9]$/,''));
 })();
 </script>
