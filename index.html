@@ -1346,6 +1346,7 @@ const PROXIES=[
 ];
 /* ===== 봄결랩 확장 연동 (2026-12-24) — 확장이 있으면 프록시 대신 확장이 대신 가져온다 ===== */
 const EXT_BRIDGE={ready:false,version:null,seq:0,pending:new Map()};
+window.EXT_BRIDGE=EXT_BRIDGE;
 window.addEventListener('message',e=>{
   if(e.source!==window||!e.data||e.data.source!=='bomgyeol-lab-extension')return;
   const d=e.data;
@@ -1365,6 +1366,7 @@ function extFetch(url,opts,timeoutMs){
     window.postMessage({source:'bomgyeol-lab-site',type:'FETCH',id,url,method:(opts&&opts.method)||'GET',body:(opts&&opts.body)||null,headers:(opts&&opts.headers)||null},location.origin);
   });
 }
+window.extFetch=extFetch;window.extPing=extPing;
 async function proxyGet(url,timeoutMs){
   if(EXT_BRIDGE.ready){
     try{
