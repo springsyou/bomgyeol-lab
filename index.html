@@ -1344,7 +1344,34 @@ const PROXIES=[
  u=>'https://cors.tools/proxy?url='+encodeURIComponent(u),
  u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
 ];
+/* ===== 봄결랩 확장 연동 (2026-12-24) — 확장이 있으면 프록시 대신 확장이 대신 가져온다 ===== */
+const EXT_BRIDGE={ready:false,version:null,seq:0,pending:new Map()};
+window.addEventListener('message',e=>{
+  if(e.source!==window||!e.data||e.data.source!=='bomgyeol-lab-extension')return;
+  const d=e.data;
+  if(d.type==='PONG'){EXT_BRIDGE.ready=true;EXT_BRIDGE.version=d.version||null;return}
+  if(d.type==='FETCH_RESULT'&&EXT_BRIDGE.pending.has(d.id)){
+    const p=EXT_BRIDGE.pending.get(d.id);EXT_BRIDGE.pending.delete(d.id);
+    if(d.ok)p.resolve(d.text);else p.reject(new Error(d.error||('HTTP '+d.status)));
+  }
+});
+function extPing(){try{window.postMessage({source:'bomgyeol-lab-site',type:'PING'},location.origin)}catch(e){}}
+extPing();setTimeout(extPing,800);setTimeout(extPing,2500);
+function extFetch(url,opts,timeoutMs){
+  return new Promise((resolve,reject)=>{
+    const id='f'+(++EXT_BRIDGE.seq)+'-'+Date.now();
+    const t=setTimeout(()=>{EXT_BRIDGE.pending.delete(id);reject(new Error('extension timeout'))},timeoutMs||30000);
+    EXT_BRIDGE.pending.set(id,{resolve:v=>{clearTimeout(t);resolve(v)},reject:e=>{clearTimeout(t);reject(e)}});
+    window.postMessage({source:'bomgyeol-lab-site',type:'FETCH',id,url,method:(opts&&opts.method)||'GET',body:(opts&&opts.body)||null,headers:(opts&&opts.headers)||null},location.origin);
+  });
+}
 async function proxyGet(url,timeoutMs){
+  if(EXT_BRIDGE.ready){
+    try{
+      const txt=await extFetch(url,null,timeoutMs||25000);
+      if(txt&&txt.length>=20)return txt;
+    }catch(e){/* 확장 실패 시 프록시로 폴백 */}
+  }
   let lastErr;
   for(const p of PROXIES){
     try{
@@ -1361,6 +1388,14 @@ async function proxyGet(url,timeoutMs){
 async function paCall(action,body){
   const target='https://www.patools.kr/api/v1/naver-kw/api.php';
   const payload=JSON.stringify(Object.assign({action},body||{}));
+  if(EXT_BRIDGE.ready){
+    try{
+      const txt=await extFetch(target,{method:'POST',headers:{'Content-Type':'application/json'},body:payload},45000);
+      const j=JSON.parse(txt);
+      if(!j.success)throw new Error(j.error||j.message||'PA 오류');
+      return j.data;
+    }catch(e){/* 확장 실패 시 프록시로 폴백 */}
+  }
   const urls=['https://cors.tools/proxy?url='+encodeURIComponent(target)];
   let lastErr;
   for(const u of urls){
