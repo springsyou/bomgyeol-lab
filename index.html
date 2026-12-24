@@ -1350,7 +1350,14 @@ window.EXT_BRIDGE=EXT_BRIDGE;
 window.addEventListener('message',e=>{
   if(e.source!==window||!e.data||e.data.source!=='bomgyeol-lab-extension')return;
   const d=e.data;
-  if(d.type==='PONG'){EXT_BRIDGE.ready=true;EXT_BRIDGE.version=d.version||null;return}
+  if(d.type==='PONG'){EXT_BRIDGE.ready=true;EXT_BRIDGE.version=d.version||null;
+    if(!document.getElementById('extBridgeBadge')){
+      const b=document.createElement('div');b.id='extBridgeBadge';
+      b.textContent='봄결랩 확장 연동됨'+(d.version?' v'+d.version:'');
+      b.style.cssText='position:fixed;left:14px;bottom:14px;z-index:9999;background:#F3C5CF;color:#2B2C31;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.15)';
+      document.body.appendChild(b);
+    }
+    return}
   if(d.type==='FETCH_RESULT'&&EXT_BRIDGE.pending.has(d.id)){
     const p=EXT_BRIDGE.pending.get(d.id);EXT_BRIDGE.pending.delete(d.id);
     if(d.ok)p.resolve(d.text);else p.reject(new Error(d.error||('HTTP '+d.status)));
